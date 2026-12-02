@@ -131,6 +131,7 @@ internal val settingsSearchIndex: List<SettingsSearchEntry> = listOf(
     SettingsSearchEntry(R.string.dv7_handling_title, null, SettingsCategory.PLAYBACK, PlaybackSection.VIDEO, null),
     SettingsSearchEntry(R.string.audio_dv7_preserve_mapping_title, R.string.audio_dv7_preserve_mapping_sub, SettingsCategory.PLAYBACK, PlaybackSection.VIDEO, null),
     SettingsSearchEntry(R.string.audio_dv5_to_dv81_title, R.string.audio_dv5_to_dv81_sub, SettingsCategory.PLAYBACK, PlaybackSection.VIDEO, null),
+    SettingsSearchEntry(R.string.audio_zero_dovi_l5_title, R.string.audio_zero_dovi_l5_sub, SettingsCategory.PLAYBACK, PlaybackSection.VIDEO, null),
     SettingsSearchEntry(R.string.audio_strip_hdr10plus_title, R.string.audio_strip_hdr10plus_sub, SettingsCategory.PLAYBACK, PlaybackSection.VIDEO, null),
     SettingsSearchEntry(R.string.playback_true_black_letterbox, R.string.playback_true_black_letterbox_sub, SettingsCategory.PLAYBACK, PlaybackSection.VIDEO, null),
     SettingsSearchEntry(R.string.playback_exo_chapters_title, R.string.playback_exo_chapters_sub, SettingsCategory.PLAYBACK, PlaybackSection.VIDEO, null),

@@ -319,13 +319,16 @@ internal suspend fun HomeViewModel.loadAllCatalogsPipeline(
             _uiState.first { it.layoutPreferencesReady }
         }
         val isGridLayout = _uiState.value.homeLayout == HomeLayout.GRID
-        fun feedsRecentlyAdded(entry: Pair<Addon, CatalogDescriptor>): Boolean =
-            catalogKey(addonId = entry.first.id, type = entry.second.apiType, catalogId = entry.second.id) in recentlyAddedSet
+        // Recently added and the hero both draw from other catalogs, so those load right away.
+        fun loadsEagerly(entry: Pair<Addon, CatalogDescriptor>): Boolean {
+            val key = catalogKey(addonId = entry.first.id, type = entry.second.apiType, catalogId = entry.second.id)
+            return key in recentlyAddedSet || key in heroCatalogSet
+        }
         val (eagerHomeCatalogs, lazyHomeCatalogs) = if (isGridLayout) {
             catalogsToLoad to emptyList()
         } else {
             catalogsToLoad.withIndex()
-                .partition { (index, entry) -> index < eagerCatalogLoadCount || feedsRecentlyAdded(entry) }
+                .partition { (index, entry) -> index < eagerCatalogLoadCount || loadsEagerly(entry) }
                 .let { (eager, lazy) -> eager.map { it.value } to lazy.map { it.value } }
         }
 
