@@ -7,7 +7,7 @@
   <p>
     An unofficial fork of <a href="https://github.com/NuvioMedia/NuvioTV">Nuvio TV</a> for Android TV and Google TV,
     with AI subtitles in any language, a redesigned look, a home screen you can shape, and an up-to-date build.
-    Based on Nuvio TV 1.2.0-beta.4, with upstream changes up to 30 November 2026.
+    Based on Nuvio TV 1.2.0-beta.4, with upstream changes up to 3 December 2026.
   </p>
 
 [Download the latest release](https://github.com/Hossam-Ali/NuvioTVEnhanced/releases/latest) · [Upstream Nuvio TV](https://github.com/NuvioMedia/NuvioTV) · [Report an issue](https://github.com/Hossam-Ali/NuvioTVEnhanced/issues)

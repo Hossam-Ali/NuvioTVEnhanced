@@ -478,6 +478,10 @@ class HomeEnrichmentRetryTest {
             serverCatalog = mockk(relaxed = true),
             originalTitleStore = mockk(relaxed = true),
             releaseDateStore = mockk(relaxed = true),
+            calendarRepository = mockk(relaxed = true) {
+                every { premieres } returns kotlinx.coroutines.flow.flowOf(emptyList())
+                every { premiereRefreshIds } returns kotlinx.coroutines.flow.flowOf(emptySet())
+            },
             trailerPlayerPool = mockk(relaxed = true),
             backgroundTrailerController = mockk(relaxed = true)
         )
