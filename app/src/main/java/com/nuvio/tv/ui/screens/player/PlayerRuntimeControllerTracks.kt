@@ -295,6 +295,13 @@ internal fun PlayerRuntimeController.updateAvailableTracks(tracks: Tracks) {
     maybeRestorePendingAudioSelectionAfterSubtitleRefresh(audioTracks)?.let { restoredIndex ->
         selectedAudioIndex = restoredIndex
     }
+    if (audioTracks.isNotEmpty()) {
+        Log.d(
+            PlayerRuntimeController.TAG,
+            "AUDIO_TRACKS: ${describeAudioTracks(audioTracks, selectedAudioIndex)} " +
+                "preferred=$mpvPreferredAudioLanguages original=$contentLanguage"
+        )
+    }
 
     _uiState.update { state ->
         val finalSubtitleIndex = when {
@@ -2094,3 +2101,12 @@ internal fun PlayerRuntimeController.applySubtitlePreferences(preferred: String,
         player.trackSelectionParameters = builder.build()
     }
 }
+
+/** "ar/aac 2ch, en/aac 2ch*": each audio track's language, codec and channels; * marks the one playing. */
+internal fun describeAudioTracks(tracks: List<TrackInfo>, selectedIndex: Int): String =
+    tracks.joinToString { track ->
+        val codec = track.codec?.substringAfterLast('/')?.lowercase() ?: "?"
+        val channels = track.channelCount?.let { " ${it}ch" }.orEmpty()
+        val playing = if (track.index == selectedIndex) "*" else ""
+        "${track.language ?: "und"}/$codec$channels$playing"
+    }

@@ -233,7 +233,11 @@ class PlayerRuntimeController(
     internal var currentAddonName: String? = navigationArgs.addonName
     internal var currentAddonLogo: String? = navigationArgs.addonLogo
     internal var currentStreamDescription: String? = navigationArgs.streamDescription
-    internal var contentLanguage: String? = navigationArgs.contentLanguage
+    /** The title's original language, once the add-on's details or TMDB give it. */
+    internal val contentLanguageState = MutableStateFlow(navigationArgs.contentLanguage)
+    internal var contentLanguage: String?
+        get() = contentLanguageState.value
+        set(value) { contentLanguageState.value = value }
     internal var currentVideoCodec: String? = null
     internal var currentVideoWidth: Int? = null
     internal var currentVideoHeight: Int? = null

@@ -266,6 +266,20 @@ internal fun PlayerRuntimeController.initializePlayer(
             // Re-apply on every (re)initialization without dropping the user's tweak on the current stream.
             applyEffectiveAudioDelay()
             cachedDecoderPriority = playerSettings.decoderPriority
+            // With Original, the audio track is chosen once: wait briefly for the title's language
+            // rather than starting in the TV's language and switching when it arrives.
+            if (contentLanguage == null &&
+                playerSettings.preferredAudioLanguage.equals(AudioLanguageOption.ORIGINAL, ignoreCase = true)
+            ) {
+                val waitStartedMs = System.currentTimeMillis()
+                val language = kotlinx.coroutines.withTimeoutOrNull(ORIGINAL_AUDIO_LANGUAGE_WAIT_MS) {
+                    contentLanguageState.first { it != null }
+                }
+                Log.d(
+                    PlayerRuntimeController.TAG,
+                    "AUDIO_ORIGINAL: title language=$language after ${System.currentTimeMillis() - waitStartedMs}ms"
+                )
+            }
             val preferredAudioLanguages = resolvePreferredAudioLanguages(
                 preferredAudioLanguage = playerSettings.preferredAudioLanguage,
                 secondaryPreferredAudioLanguage = playerSettings.secondaryPreferredAudioLanguage,
@@ -2115,6 +2129,9 @@ internal suspend fun PlayerRuntimeController.resolveAutoInternalPlayerEngine(): 
         if (isAnime) InternalPlayerEngine.MVP_PLAYER else InternalPlayerEngine.EXOPLAYER
     }
 }
+
+/** How long a player start waits for the title's language when the audio language is Original. */
+internal const val ORIGINAL_AUDIO_LANGUAGE_WAIT_MS = 2_000L
 
 internal fun resolvePreferredAudioLanguages(
     preferredAudioLanguage: String,

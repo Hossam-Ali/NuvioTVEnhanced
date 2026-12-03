@@ -13,6 +13,7 @@ import com.nuvio.tv.domain.model.Stream
 import com.nuvio.tv.domain.model.Video
 import com.nuvio.tv.domain.model.resolveContentLanguage
 import com.nuvio.tv.domain.model.normalizeLanguageCode
+import android.util.Log
 import com.nuvio.tv.data.local.AudioLanguageOption
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
@@ -66,9 +67,7 @@ internal fun PlayerRuntimeController.applyMetaDetails(meta: Meta) {
     metaGenres = meta.genres
     metaCountry = meta.country
     // Fill in content language from meta if not provided via navigation args.
-    if (contentLanguage == null) {
-        contentLanguage = meta.resolveContentLanguage()
-    }
+    meta.resolveContentLanguage()?.let(::onContentLanguageKnown)
     val description = resolveDescription(meta)
 
     recomputeNextEpisode(resetVisibility = false)
@@ -200,40 +199,51 @@ private suspend fun PlayerRuntimeController.enrichDescriptionFromTmdb(id: String
 
     // Fill in content language from TMDB if still unknown, so "original
     // audio" can resolve correctly even when the addon meta lacks it.
-    if (contentLanguage == null) {
-        val tmdbLang = normalizeLanguageCode(enrichment.language)
-        if (tmdbLang != null) {
-            contentLanguage = tmdbLang
-            val hasUserAudioSelection = persistedTrackPreference?.audio != null
-            if (!hasUserAudioSelection) {
-                val playerSettings = playerSettingsDataStore.playerSettings.first()
-                if (playerSettings.preferredAudioLanguage == AudioLanguageOption.ORIGINAL) {
-                    val resolved = resolvePreferredAudioLanguages(
-                        preferredAudioLanguage = playerSettings.preferredAudioLanguage,
-                        secondaryPreferredAudioLanguage = playerSettings.secondaryPreferredAudioLanguage,
-                        deviceLanguages = resolveDeviceAudioLanguages(),
-                        contentOriginalLanguage = tmdbLang
-                    )
-                    if (resolved.isNotEmpty()) {
-                        _exoPlayer?.let { player ->
-                            player.trackSelectionParameters = player.trackSelectionParameters
-                                .buildUpon()
-                                .setPreferredAudioLanguages(*resolved.toTypedArray())
-                                .build()
-                        }
-                        if (isUsingMpvEngine()) {
-                            mpvPreferredAudioLanguages = resolved
-                            mpvView?.applyAudioLanguagePreferences(resolved)
-                        }
-                    }
-                }
-            }
-        }
-    }
+    normalizeLanguageCode(enrichment.language)?.let(::onContentLanguageKnown)
 
     // Refresh MediaSession metadata with TMDB-enriched title / artwork.
     updateMediaSessionMetadata()
 }
+
+/**
+ * Records the title's original language the first time it is known. With the audio language set
+ * to Original, the audio then follows it, unless a track was picked for this title before.
+ */
+internal fun PlayerRuntimeController.onContentLanguageKnown(language: String) {
+    if (contentLanguage != null) return
+    contentLanguage = language
+    if (persistedTrackPreference?.audio != null) return
+    scope.launch {
+        val playerSettings = playerSettingsDataStore.playerSettings.first()
+        if (!followsOriginalAudioLanguage(playerSettings.preferredAudioLanguage, playerSettings.secondaryPreferredAudioLanguage)) {
+            return@launch
+        }
+        val resolved = resolvePreferredAudioLanguages(
+            preferredAudioLanguage = playerSettings.preferredAudioLanguage,
+            secondaryPreferredAudioLanguage = playerSettings.secondaryPreferredAudioLanguage,
+            deviceLanguages = resolveDeviceAudioLanguages(),
+            contentOriginalLanguage = language
+        )
+        // Already chosen with this language when the player started.
+        if (resolved.isEmpty() || resolved == mpvPreferredAudioLanguages) return@launch
+        Log.d(PlayerRuntimeController.TAG, "AUDIO_ORIGINAL: title language $language known after start, preferring $resolved")
+        mpvPreferredAudioLanguages = resolved
+        _exoPlayer?.let { player ->
+            player.trackSelectionParameters = player.trackSelectionParameters
+                .buildUpon()
+                .setPreferredAudioLanguages(*resolved.toTypedArray())
+                .build()
+        }
+        if (isUsingMpvEngine()) {
+            mpvView?.applyAudioLanguagePreferences(resolved)
+        }
+    }
+}
+
+/** Whether the audio language settings depend on the title's original language. */
+internal fun followsOriginalAudioLanguage(preferred: String, secondary: String?): Boolean =
+    preferred.equals(AudioLanguageOption.ORIGINAL, ignoreCase = true) ||
+        secondary?.equals(AudioLanguageOption.ORIGINAL, ignoreCase = true) == true
 
 internal fun PlayerRuntimeController.recomputeNextEpisode(resetVisibility: Boolean) {
     val normalizedType = contentType?.lowercase()
