@@ -1,0 +1,285 @@
+app/src/test/java/com/nuvio/tv/ui/screens/player/SubtitleSyncActionsTest.kt
+  s_c7f847fc05dfc2::t_dc12c0de5993f1 9-16
+  s_c7f847fc05dfc2::t_8212be436778bb 8
+  s_c7f847fc05dfc2::t_bbf573a17dfe5d 1,3-4,19-20,25-32
+app/build.gradle.kts
+  s_c7f847fc05dfc2::t_72666c5025fe1a 581
+app/src/androidTest/java/com/nuvio/tv/ui/components/LightweightCardFocusGeometryInstrumentedTest.kt
+  s_c7f847fc05dfc2::t_1e7312c60e0137 1,3,5,7-8,12-13,15,17-21,24,26-27,34,36,38-44,46-57,59-115,117-125,127-188,192-195,197-211,214-215,217-220,223-244,246-257,259-277,280-282,284-288,290-332,336-339,341-343,345-354,356-366,369-448,452-456,458-466,469-477,479-482,484-485,487-497,499-529,532-574,577-587,589,593-626,630-631,633-652,655-658,660-665,667-669,671-676,678-680,684-687,689,692-718
+app/src/androidTest/java/com/nuvio/tv/ui/components/LightweightCardFocusRingInstrumentedTest.kt
+  s_c7f847fc05dfc2::t_02ed3c392e155a 1,3-34,36-82,85-110,113-145,148-151,153-179,182-231,235-257,261,264-270,272-314,316-317,319-321,323-327,329-347,353-365
+app/src/androidTest/java/com/nuvio/tv/ui/screens/home/StartupSplashOverlayInstrumentedTest.kt
+  s_c7f847fc05dfc2::t_3b4e47e5b8b332 1,3-4,6,11-22,24-61,63-70,72-75,81-86
+app/src/main/java/com/nuvio/tv/MainActivity.kt
+  s_c7f847fc05dfc2::t_81f080043298a0 458-474,530-535,1412-1416,1422,1439-1447,1452-1467,1469-1470,2083-2116
+app/src/main/java/com/nuvio/tv/NuvioApplication.kt
+  s_c7f847fc05dfc2::t_44c32a68edb355 3,8,10-13,47,49,64,68-81,148-161,185-187
+app/src/main/java/com/nuvio/tv/core/calendar/CalendarRepository.kt
+  s_c7f847fc05dfc2::t_785fd5158d7978 109-113,137-147,149-157
+app/src/main/java/com/nuvio/tv/core/di/TrackingModule.kt
+  s_c7f847fc05dfc2::t_fe5205dc47c7fa 18-19,97-102
+app/src/main/java/com/nuvio/tv/core/player/FrameRateUtils.kt
+  s_c7f847fc05dfc2::t_2d152d290a3213 16,42-54,647-648,653-654,657,826-836,868-880,1408-1409,1411,1418-1419,1508-1509,1567,1597-2877,2924,2931-2940
+app/src/main/java/com/nuvio/tv/core/profile/ProfileManager.kt
+  s_c7f847fc05dfc2::t_416e7446f25b96 9,12,17-18,21-23,29,33-34,36-43,48-62,67-76,105-112,162-171,180,183-187,191-193,204-206,226-228,230
+app/src/main/java/com/nuvio/tv/core/sync/StartupSyncService.kt
+  s_c7f847fc05dfc2::t_5d8f285af1d6e4 8,55-70,947
+app/src/main/java/com/nuvio/tv/core/sync/androidtv/AndroidTvChannelSyncService.kt
+  s_c7f847fc05dfc2::t_859b0f8a8228b5 11,52-53,60-65,91-96,104,106
+app/src/main/java/com/nuvio/tv/core/tracking/TrackingSourceController.kt
+  s_c7f847fc05dfc2::t_4bd49e872ed57c 99-102,112-116
+app/src/main/java/com/nuvio/tv/data/local/ContinueWatchingEnrichmentCache.kt
+  s_c7f847fc05dfc2::t_bbad6e34b2f8b5 94-100,103-104,109-112,124,126-127,130-157,160-164,171-175,179,183-199,205-212,215-232,235-239,246-250,254,258-292,299-300,303-306,309-324,328-329,337-340,343-348,355-359,361,364-379,383-384,392-395,398-403,411-412,414,417-424,427
+app/src/main/java/com/nuvio/tv/data/local/ProfileDataStoreFactory.kt
+  s_c7f847fc05dfc2::t_0cb896a22335b1 23,249,253,261-266
+app/src/main/java/com/nuvio/tv/data/local/WatchedSeriesStateHolder.kt
+  s_c7f847fc05dfc2::t_9a8715e31af52b 18-19,47,57-61,67-106,111-117,122-136,140,142,145-146,161,215,217,236
+app/src/main/java/com/nuvio/tv/data/mediaserver/ServerCatalog.kt
+  s_c7f847fc05dfc2::t_2ca6cd6d762937 18-19,24-30,55-65,180-182,234-235,242,245-246,265-267,277-278
+app/src/main/java/com/nuvio/tv/data/mediaserver/ServerRepository.kt
+  s_c7f847fc05dfc2::t_2f24576ab6c32f 27-29,82-89,109-115,118,124,131-135,387,390-391
+app/src/main/java/com/nuvio/tv/data/mediaserver/ServerUserStateProjection.kt
+  s_c7f847fc05dfc2::t_1ef1ec06ae4a5d 15,17,20-21,24,27,33-34,36-55,58-61,63,65-69,77-90,93-99,102,105-111,114,116,123,129
+app/src/main/java/com/nuvio/tv/data/repository/AddonRepositoryImpl.kt
+  s_c7f847fc05dfc2::t_fbf4092284ef22 26-27,29,61-63,134-138,144-148,151-158,215-224,227,234-235,252,257,262,278-289,317-329,542
+app/src/main/java/com/nuvio/tv/data/repository/CatalogRepositoryImpl.kt
+  s_c7f847fc05dfc2::t_7d4720b51a4255 4,9,21-29,31-32,35-37,39,44-45,48-51,53-69,72-187,202-229,247-319,325,360,367,369
+app/src/main/java/com/nuvio/tv/data/repository/TraktEpisodeMappingStorage.kt
+  s_c7f847fc05dfc2::t_3d81e6674d8f75 1,3-8,10-13,15-20,22-24,29-30
+app/src/main/java/com/nuvio/tv/data/repository/TraktTrackingProgressProvider.kt
+  s_c7f847fc05dfc2::t_d0028395bb4110 18-19,21,25,33-34,36,38-39,49,55-58,93,165-167,170-172,174,199-201,221-229,233-283,302-326,328-364,368-372,377
+app/src/main/java/com/nuvio/tv/data/repository/WatchProgressRepositoryImpl.kt
+  s_c7f847fc05dfc2::t_25d9566fccb0a9 54,132,148,150-185,211,431-437,439,443,446-451,456,458-459,933-937,939,943,947,953,956,963,965,968
+app/src/main/java/com/nuvio/tv/data/trakt/TraktSnapshotProjection.kt
+  s_c7f847fc05dfc2::t_a92f59c79a9eb3 16-17,19-35,127,131,139-141,147-176
+app/src/main/java/com/nuvio/tv/data/trakt/TraktSyncModels.kt
+  s_c7f847fc05dfc2::t_a17b7ff02c1c04 122-123
+app/src/main/java/com/nuvio/tv/data/trakt/TraktSyncRepository.kt
+  s_c7f847fc05dfc2::t_983e3170000451 22,24,115-116,119,126,134-152,182-183,186-201,203-206,209-233,250-258
+app/src/main/java/com/nuvio/tv/data/trakt/TraktSyncStorage.kt
+  s_c7f847fc05dfc2::t_52f69d7ed670c0 8,15-16,30,37-57,62,64
+app/src/main/java/com/nuvio/tv/domain/repository/AddonRepository.kt
+  s_c7f847fc05dfc2::t_81610876a7651c 6-7,10-11
+app/src/main/java/com/nuvio/tv/domain/repository/CatalogRepository.kt
+  s_c7f847fc05dfc2::t_638b6deff8a1c3 21-62
+app/src/main/java/com/nuvio/tv/domain/repository/WatchProgressRepository.kt
+  s_c7f847fc05dfc2::t_11bdb6e03555b7 6-7,68-74,138-142
+app/src/main/java/com/nuvio/tv/ui/components/LightweightCard.kt
+  s_c7f847fc05dfc2::t_69e27cab6ba8f8 19-20,72-76,163-164,167-175,231-341,349-351,361,363,375,379-380,388,394-395,416,433-438,450-453,461,466-471,479-503,509,522-540,548,554-560,562,567,571-573,577,584,592,595-601,603,624-627,634,640
+app/src/main/java/com/nuvio/tv/ui/components/posteroptions/PosterOptionsController.kt
+  s_c7f847fc05dfc2::t_757b3bbf3c8ae8 454-455,468-472
+app/src/main/java/com/nuvio/tv/ui/navigation/NavSessionViewModelStore.kt
+  s_c7f847fc05dfc2::t_5157b00787de3a 17,45-47
+app/src/main/java/com/nuvio/tv/ui/navigation/NuvioNavHost.kt
+  s_c7f847fc05dfc2::t_fe1df7808f0d2a 70-71,293-303,395-409,449-453,456,1478-1479,1569
+app/src/main/java/com/nuvio/tv/ui/navigation/Screen.kt
+  s_c7f847fc05dfc2::t_84edd567eab59d 6-17,20,34-35,41-44
+app/src/main/java/com/nuvio/tv/ui/screens/addon/AddonManagerScreen.kt
+  s_c7f847fc05dfc2::t_19d26fc2b08577 192,275,289,309,337,389,393,460
+app/src/main/java/com/nuvio/tv/ui/screens/ambient/AmbientSlideLoader.kt
+  s_c7f847fc05dfc2::t_4b1dc30d2b5da4 24,76
+app/src/main/java/com/nuvio/tv/ui/screens/collection/FolderDetailScreen.kt
+  s_c7f847fc05dfc2::t_75a465a34337ef 967-989
+app/src/main/java/com/nuvio/tv/ui/screens/collection/FolderDetailViewModel.kt
+  s_c7f847fc05dfc2::t_7df1df4b6c1161 290,384,465
+app/src/main/java/com/nuvio/tv/ui/screens/detail/MetaDetailsScreen.kt
+  s_c7f847fc05dfc2::t_f02b8ef52eaba4 5,178
+app/src/main/java/com/nuvio/tv/ui/screens/detail/MetaDetailsViewModel.kt
+  s_c7f847fc05dfc2::t_8e4458ebf76e9d 102-110,190,391,1889-1893,1895,2797,2844,2917,2985,3030,3103,3130
+app/src/main/java/com/nuvio/tv/ui/screens/home/ContinueWatchingNextUpReconciliation.kt
+  s_c7f847fc05dfc2::t_a65d7d99860671 143-145,148,150
+app/src/main/java/com/nuvio/tv/ui/screens/home/HeroBackdropState.kt
+  s_c7f847fc05dfc2::t_1f8f6c3c0a5085 19-29
+app/src/main/java/com/nuvio/tv/ui/screens/home/HomeCatalogPrefetcher.kt
+  s_c7f847fc05dfc2::t_de475df3fb6f7d 1-22,24-41,43-51,53-80,82-103,105-107
+app/src/main/java/com/nuvio/tv/ui/screens/home/HomeEpisodeShuffle.kt
+  s_c7f847fc05dfc2::t_a3298be7d7d8e3 10-11,17-20,26,28-43,47-64,67,70,86,90
+app/src/main/java/com/nuvio/tv/ui/screens/home/HomeLibraryPremieres.kt
+  s_c7f847fc05dfc2::t_2af460bad3de52 100,102-105,109-116,158,160-163,275-277,283,295
+app/src/main/java/com/nuvio/tv/ui/screens/home/HomeScreen.kt
+  s_c7f847fc05dfc2::t_cd5840182824f6 9,25,80-81,105,109-113,115,121,157,160,166-171,182-184,189-194,222-223,225-226,257,274,300,319,324-327,329,334-335,352,473,516-584,594,605
+app/src/main/java/com/nuvio/tv/ui/screens/home/HomeViewModel.kt
+  s_c7f847fc05dfc2::t_1b9b9593530652 46-49,52-53,56,58,120-121,155-160,170,173,268-280,319,370-372,383,398,419-422,449,452-455,474,478-481,484-487,512-516,522-543,547-565,900-901,954,956-972,974,1049-1054,1057,1210-1302,1305-1307,1309-1310,1470-1474,1478
+app/src/main/java/com/nuvio/tv/ui/screens/home/HomeViewModelCatalogPipeline.kt
+  s_c7f847fc05dfc2::t_671f2646f6eca0 22,25,27,52,55-62,66-68,84,95,122,133,139-141,160-165,168-169,171,178-179,190-194,199-207,213,219,232-235,258-260,284-286,290-295,304,341-343,345-350,389-391,393-400,403-407,409-416,419-423,425-429,435-455,462-463,495-503,551-553,555-560,563-645,647-671,673-674,677-685,687-700,702-722,797,937-938,969,982,1066,1075-1090,1094-1095,1098,1103,1105-1106,1113,1119,1147-1149,1152-1153,1155-1163,1166-1168,1170-1176,1188-1190,1192-1193,1210-1212,1214-1247,1251-1252,1271-1272,1294
+app/src/main/java/com/nuvio/tv/ui/screens/home/HomeViewModelCatalogUtils.kt
+  s_c7f847fc05dfc2::t_57b47f046cbdac 8,106-109,349-356,363-369,374-446,456-457,460
+app/src/main/java/com/nuvio/tv/ui/screens/home/HomeViewModelContinueWatching.kt
+  s_c7f847fc05dfc2::t_5d98d3571b8975 283-291,307-309,312-315,361-367,454,457,462-464,726,738,834,907,988-989,1014-1015,1087-1088,1100,1262-1275,1277,1284-1287,1295-1297,1299-1340,1557,1690,1721-1722,1762-1768,1770,2069,2117-2118,2956,2959,2975,3118-3119,3134-3135,3157-3158,3225
+app/src/main/java/com/nuvio/tv/ui/screens/home/HomeViewModelLibraryActions.kt
+  s_c7f847fc05dfc2::t_8f39abf8fb763f 373-374,387,389,406,433-434,438,452-453
+app/src/main/java/com/nuvio/tv/ui/screens/home/HomeViewModelMdbListBatchPrefetch.kt
+  s_c7f847fc05dfc2::t_a179acf86e9dce 4-5,8,16,46,51-65,68-99,107,109-113,115,118,127,133-134,138-146
+app/src/main/java/com/nuvio/tv/ui/screens/home/HomeViewModelPresentationPipeline.kt
+  s_c7f847fc05dfc2::t_237d96523a8c54 30,32,200,216-223,259,307,310-311,313-319,321-399,403-404,409,411,417,419,424,426,431,433,436-438,481-483,982-983,985,987,994-997,1001-1012,1015-1020,1025-1032,1035-1038
+app/src/main/java/com/nuvio/tv/ui/screens/home/ModernHomeContent.kt
+  s_c7f847fc05dfc2::t_66d522f7615ea5 132-134,1197-1198,1282
+app/src/main/java/com/nuvio/tv/ui/screens/home/ModernHomeHero.kt
+  s_c7f847fc05dfc2::t_1aabb16e546950 364-366
+app/src/main/java/com/nuvio/tv/ui/screens/home/ModernHomeRows.kt
+  s_c7f847fc05dfc2::t_438758c47dda88 1646
+app/src/main/java/com/nuvio/tv/ui/screens/home/ModernHomeStores.kt
+  s_c7f847fc05dfc2::t_581ebd0aed08be 15,17,23,156-201,209-210,212-219,221-222
+app/src/main/java/com/nuvio/tv/ui/screens/player/NuvioMpvSurfaceView.kt
+  s_c7f847fc05dfc2::t_354c3e77da62aa 87-92,95,97-98,104-109,112
+app/src/main/java/com/nuvio/tv/ui/screens/player/PlayerRuntimeController.kt
+  s_c7f847fc05dfc2::t_b28629330dcf56 718,745-747
+app/src/main/java/com/nuvio/tv/ui/screens/player/PlayerRuntimeControllerAfrPreflight.kt
+  s_c7f847fc05dfc2::t_f604699727544b 196,200-201
+app/src/main/java/com/nuvio/tv/ui/screens/player/PlayerRuntimeControllerAutomaticSubtitleSync.kt
+  s_c7f847fc05dfc2::t_9b3369d5278492 25,48,87-92,165,198,215,292-294,368,389,438-440,466,606-608
+app/src/main/java/com/nuvio/tv/ui/screens/player/PlayerRuntimeControllerBdavAutoSync.kt
+  s_c7f847fc05dfc2::t_25190eba24c54c 7-8,14
+app/src/main/java/com/nuvio/tv/ui/screens/player/PlayerRuntimeControllerInitialization.kt
+  s_c7f847fc05dfc2::t_c0d350a26bc527 16,1292-1298,1586-1608,2308,2478
+app/src/main/java/com/nuvio/tv/ui/screens/player/PlayerRuntimeControllerMpv.kt
+  s_c7f847fc05dfc2::t_d771beac50b4b1 33,145-147,149-150,571-576
+app/src/main/java/com/nuvio/tv/ui/screens/player/PlayerRuntimeControllerMpvEvents.kt
+  s_c7f847fc05dfc2::t_5d4068e221c993 354-355
+app/src/main/java/com/nuvio/tv/ui/screens/player/PlayerRuntimeControllerObservers.kt
+  s_c7f847fc05dfc2::t_77755cb7bc86d0 756,773-779
+app/src/main/java/com/nuvio/tv/ui/screens/player/PlayerRuntimeControllerPlaybackEvents.kt
+  s_c7f847fc05dfc2::t_842ab931a728ae 1894,1923,1941,2010-2013,2017,2178
+app/src/main/java/com/nuvio/tv/ui/screens/player/PlayerRuntimeControllerSubtitleSyncPanel.kt
+  s_c7f847fc05dfc2::t_48185360f07ab6 1,3,5-17,19-22,24-26,29-37,39-42,44-54,56,58-75,78-81,83,85-93,95-100,102-113,115-116,118-128,131-137,139-178,181,183-184
+app/src/main/java/com/nuvio/tv/ui/screens/player/PlayerRuntimeControllerTrackSelection.kt
+  s_c7f847fc05dfc2::t_d222c2c1682881 442,452
+app/src/main/java/com/nuvio/tv/ui/screens/player/PlayerScreen.kt
+  s_c7f847fc05dfc2::t_73950480818773 247,372-373,1690,2174-2175,2184-2210,2905,3159,3466,3478
+app/src/main/java/com/nuvio/tv/ui/screens/player/PlayerSubtitleRtlFix.kt
+  s_c7f847fc05dfc2::t_50c54b9dd4ea2a 285-286,456-467,471-477,599,605,934-953,959-960,964-969,976,1001,1010
+app/src/main/java/com/nuvio/tv/ui/screens/player/PlayerUiState.kt
+  s_c7f847fc05dfc2::t_10b754d11d4818 129,387-390
+app/src/main/java/com/nuvio/tv/ui/screens/player/SubtitleSelectionOverlay.kt
+  s_c7f847fc05dfc2::t_e1314761ac9b67 38,44,91,129-130,135,315-325,668-671
+app/src/main/java/com/nuvio/tv/ui/screens/player/SubtitleSyncSidePanel.kt
+  s_c7f847fc05dfc2::t_b9dc98e284cde3 1,3,5-8,10-20,23,27,29,31-48,52-59,62-71,74-75,77-80,82-100,103-120,123-132,134-141,147-163,165-172,174-185,190-224,227-252,257-261
+app/src/main/java/com/nuvio/tv/ui/screens/player/autosync/AutoSyncLibassSubtitles.kt
+  s_c7f847fc05dfc2::t_31b714eab422d8 75-85
+app/src/main/java/com/nuvio/tv/ui/screens/player/autosync/AutoSyncSyncedLabel.kt
+  s_c7f847fc05dfc2::t_5c1cfbae3501a7 24,46-47,49-78,85,90,92-114,118,127,187-191
+app/src/main/java/com/nuvio/tv/ui/screens/profile/ProfileSelectionViewModel.kt
+  s_c7f847fc05dfc2::t_15356568dc05fb 21,35,265-271
+app/src/main/java/com/nuvio/tv/ui/screens/search/SearchEvent.kt
+  s_c7f847fc05dfc2::t_39667492b78d2a 5
+app/src/main/java/com/nuvio/tv/ui/screens/search/SearchScreen.kt
+  s_c7f847fc05dfc2::t_68465fcbcb6eeb 83-84,447-454,574-575,579,659,664,1223,1475
+app/src/main/java/com/nuvio/tv/ui/screens/search/SearchViewModel.kt
+  s_c7f847fc05dfc2::t_69ad998821259a 248-251
+app/src/main/java/com/nuvio/tv/ui/screens/settings/ContentDiscoverySettingsContent.kt
+  s_c7f847fc05dfc2::t_ff8599c7eb93b2 7,11-12,16,19,32,41-42,44-45,49,73,77,80-87,90-91,93-98,118-119,122-123,125,128-145,147-150,152-163,165-199,202,247-250
+app/src/main/java/com/nuvio/tv/ui/screens/settings/HomeEditor.kt
+  s_c7f847fc05dfc2::t_b53271c6015de9 122
+app/src/main/java/com/nuvio/tv/ui/screens/settings/LayoutCardSettings.kt
+  s_c7f847fc05dfc2::t_ef68765d220ba7 207
+app/src/main/java/com/nuvio/tv/ui/screens/settings/LayoutHomeSettings.kt
+  s_c7f847fc05dfc2::t_1f8a84c347a742 134,154
+app/src/main/java/com/nuvio/tv/ui/screens/settings/NetworkSettingsScreen.kt
+  s_c7f847fc05dfc2::t_7e006dcc979fe9 92,793-799,801
+app/src/main/java/com/nuvio/tv/ui/screens/settings/ProfileSettingsViewModel.kt
+  s_c7f847fc05dfc2::t_f22c54e5d4fb15 8,10,15,19,34-40,86-92
+app/src/main/java/com/nuvio/tv/ui/screens/settings/SettingsScreen.kt
+  s_c7f847fc05dfc2::t_adeb330b1aacd2 209-210,221,727,748-749,900,921-922,943,959-960,1087-1088,1090-1091
+app/src/main/java/com/nuvio/tv/ui/screens/settings/SettingsSearchIndex.kt
+  s_c7f847fc05dfc2::t_13bec8853b95ed 206,210-211,339
+app/src/main/java/com/nuvio/tv/ui/util/ImeTeardownKeyBypass.kt
+  s_c7f847fc05dfc2::t_e06ae3c3308a2c 1,3-11,14-23,25-34,36-44,46,49-52,55-57,59-65,67-71,73,75-88
+app/src/main/res/values-ar/usenet_sources.xml
+  s_c7f847fc05dfc2::t_f556d9ad3e40a3 153-157,161-165,199-203,206-210,238-242
+app/src/main/res/values-fr/strings.xml
+  s_c7f847fc05dfc2::t_fc5674218ddc21 3626-3646
+app/src/main/res/values-fr/usenet_sources.xml
+  s_c7f847fc05dfc2::t_c4802920b893fb 3,183,187-198
+app/src/main/res/values-hu/strings.xml
+  s_c7f847fc05dfc2::t_2b8c89ef84172c 491-493,678,2015-2016,3599-3619
+app/src/main/res/values-hu/strings_ratings.xml
+  s_c7f847fc05dfc2::t_5c9fbff62963bb 19
+app/src/main/res/values-hu/usenet_sources.xml
+  s_c7f847fc05dfc2::t_6938b6706ef4e1 3,183,187-198
+app/src/main/res/values-pl/strings.xml
+  s_c7f847fc05dfc2::t_a8759624518c74 3053-3055,3584-3604
+app/src/main/res/values-vi/strings.xml
+  s_c7f847fc05dfc2::t_60140f42d5bb79 492-494,676,3629-3649
+app/src/main/res/values-vi/strings_ratings.xml
+  s_c7f847fc05dfc2::t_a858f5ed56a432 19
+app/src/main/res/values-vi/usenet_sources.xml
+  s_c7f847fc05dfc2::t_2881ab0e387a16 3,183,187-198
+app/src/main/res/values/strings.xml
+  s_c7f847fc05dfc2::t_7ba38878a33277 503-505,3671-3691
+app/src/test/java/com/nuvio/tv/ProfileTestFixtures.kt
+  s_c7f847fc05dfc2::t_8c5e673c78831f 1,3-11,14,16-20,23-37,39-46,49-54
+app/src/test/java/com/nuvio/tv/core/calendar/CalendarRepositoryTest.kt
+  s_c7f847fc05dfc2::t_d7c9cebd062a94 4,8,10,26-27,29,36,189-219,230-237,239,259
+app/src/test/java/com/nuvio/tv/core/collections/HomeSetupServiceTest.kt
+  s_c7f847fc05dfc2::t_b90f561a9393ee 35,38
+app/src/test/java/com/nuvio/tv/core/player/FrameRateUtilsHlsProbeTest.kt
+  s_c7f847fc05dfc2::t_e0647695a7ca72 1-29,32-44,47-334,336-374,376-422,424-426,430-436,440-444,448-531,533-575,577-593,595-596,598-617,619-634,636-639,643-650,652-657,659-661,663-683,685-701,703-790,792-859,861-956,961-1016
+app/src/test/java/com/nuvio/tv/core/profile/ProfileManagerActiveProfileReadyTest.kt
+  s_c7f847fc05dfc2::t_1d2e34baa24bc9 1-55
+app/src/test/java/com/nuvio/tv/core/profile/ProfileManagerRemovedProfileDataTest.kt
+  s_c7f847fc05dfc2::t_59601bc8820be2 4-5,14-17,21-25,28,35-36,41-42,51,54,112-213,220-221
+app/src/test/java/com/nuvio/tv/core/sync/ContinueWatchingSnapshotEvictionTest.kt
+  s_c7f847fc05dfc2::t_eeb6b9d1c23a85 1,3-23,25,27-28,30-31,34-52,54-60,63-64,67-69,71-74,76-78,81-88
+app/src/test/java/com/nuvio/tv/core/sync/androidtv/AndroidTvChannelSyncServiceProfileTest.kt
+  s_c7f847fc05dfc2::t_e3be87a51b792f 1-78
+app/src/test/java/com/nuvio/tv/core/tracking/TrackingSourceControllerCwSnapshotTest.kt
+  s_c7f847fc05dfc2::t_7d5dc3691a428c 1,3-15,17,19-28,31-42,46-52,55,57-58,60-72
+app/src/test/java/com/nuvio/tv/data/local/ContinueWatchingEnrichmentCacheProfileTest.kt
+  s_c7f847fc05dfc2::t_a74cb10b54e020 1-11,13,16-17,20-28,30-31,34-49,53-64,68-78,82-86,88,90,92-96
+app/src/test/java/com/nuvio/tv/data/local/WatchedSeriesStateHolderProfileTest.kt
+  s_c7f847fc05dfc2::t_2291e2e0346463 3-4,6-7,9,13-15,17-21,24-25,28,38-44,67-148
+app/src/test/java/com/nuvio/tv/data/mediaserver/ServerCatalogTest.kt
+  s_c7f847fc05dfc2::t_169f70a447ee30 14,26,32,169-198
+app/src/test/java/com/nuvio/tv/data/mediaserver/ServerRepositoryProfileStateTest.kt
+  s_c7f847fc05dfc2::t_0ec96c56515181 1,3-7,9,11,14-22,24-27,29-31,33-36,38,40
+app/src/test/java/com/nuvio/tv/data/mediaserver/ServerUserStateProjectionTest.kt
+  s_c7f847fc05dfc2::t_45127676b8d305 9-10,15-23,25-26,28,30-31,34,48-53,80,112,118-182,194-606
+app/src/test/java/com/nuvio/tv/data/repository/AddonManifestPlaceholderTest.kt
+  s_c7f847fc05dfc2::t_b9475433c420fc 19,229-367
+app/src/test/java/com/nuvio/tv/data/repository/CatalogRepositoryPrefetchTest.kt
+  s_c7f847fc05dfc2::t_2572e69f22ea01 1-29,31-49,52-67,69-74,76-96,99-122,125-142,144-179,181-187,189-197,200-246,248-249,251-252
+app/src/test/java/com/nuvio/tv/data/repository/TraktTrackingProgressProviderTest.kt
+  s_c7f847fc05dfc2::t_7bf825e3d62770 1,3-29,31,33-49,51-58,60,62-66,70-75,77-87,91-102,105-118,121-148,151-157
+app/src/test/java/com/nuvio/tv/data/repository/WatchProgressRepositoryProfileIsolationTest.kt
+  s_c7f847fc05dfc2::t_5e0fa452c28d35 4,26,137-231,236-240
+app/src/test/java/com/nuvio/tv/data/trakt/TraktSnapshotProjectionTest.kt
+  s_c7f847fc05dfc2::t_3cd30c588b1313 12-37
+app/src/test/java/com/nuvio/tv/data/trakt/TraktSyncRepositoryTest.kt
+  s_c7f847fc05dfc2::t_b7db5d6ae18ad5 27-29,32,34,38-43,165-216
+app/src/test/java/com/nuvio/tv/ui/navigation/DetailEntryEpisodeFocusRouteTest.kt
+  s_c7f847fc05dfc2::t_332b70bb587f2c 1,3,5,8,10-31,33
+app/src/test/java/com/nuvio/tv/ui/screens/home/HomeLibraryPremieresStartupTest.kt
+  s_c7f847fc05dfc2::t_7cac66827050d2 4,19-20,158-183,186-188
+app/src/test/java/com/nuvio/tv/ui/screens/home/HomeProfileSwitchIsolationTest.kt
+  s_c7f847fc05dfc2::t_707fa156e4637e 1,3-72,74-101,103-104,106-126,128-130,132-138,141-148,150-180,184-191,193-207,209-232,236-241,243-249,251-256,258-324,326-365,367-375,378-379,382-384,387-401,405-411,414-420,423-433,435-492
+app/src/test/java/com/nuvio/tv/ui/screens/home/HomeSmoothnessStartupTest.kt
+  s_c7f847fc05dfc2::t_2296b59632d2db 1,3-55,57-58,60-61,63,65-71,73-77,79-81,83-87,91-98,101-103,106-112,114-117,119-133,135-137,139-141,143-147,149-152,154-157,159-165,167-169,171-178,180-182,184-186,188-189,191-195,197,199-205,207-238,240-244,246-280,282-292,294,296-301,303-309,311-361
+app/src/test/java/com/nuvio/tv/ui/screens/home/HomeStartupReviewFixesTest.kt
+  s_c7f847fc05dfc2::t_6da92f67a8d571 3-29,32-80,82-100,103-134,136-149,152-169,173-190,192-194,196-200,202-206,208-211,213-217,220-237,239-240,243-280,283-295,297-308,311-321,323-331,334-368,370-374,376-395,397-413,416-422,425-439,442-455,457,460-474,476-484,486,488-509,511-514,517-525,527-538,540,542-553,556-566,568,570-574,576-580,582,584,586-598,600-605,607-616,618-622,625-633,635-641,643,645-646,649-661,663-667,669-680,682-683,685-712,714-729,732-743,746-772,776-778,780-792,794-796,798-803,805-809,813-818,821-833,835-974,976-1037,1039-1040
+app/src/test/java/com/nuvio/tv/ui/screens/home/ModernHomePlaceholderShimmerTest.kt
+  s_c7f847fc05dfc2::t_92f15bbb52da99 5,47-110
+app/src/test/java/com/nuvio/tv/ui/screens/player/PlayerSubtitleRtlFixTest.kt
+  s_c7f847fc05dfc2::t_39ced44bb738cb 694-765
+app/src/test/java/com/nuvio/tv/ui/screens/profile/ProfileDeleteRemoteStepsTest.kt
+  s_c7f847fc05dfc2::t_569697b1f7542e 1,3-21,23-29,31-32,34-35,37-49,51-62,64-69,71-74,76-78,80-81
+app/src/test/java/com/nuvio/tv/ui/screens/search/SearchViewModelSuggestionsTest.kt
+  s_c7f847fc05dfc2::t_3db0391807d466 168
+app/src/test/java/com/nuvio/tv/ui/util/ImeTeardownKeyBypassTest.kt
+  s_c7f847fc05dfc2::t_7901175a0ad766 1,3-13,16-22,26-36,40-47,51-57,61-69,72-87
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "6c211c31dd482554d58263d589e35e4c11d56c86",
+  "prompts": {},
+  "sessions": {
+    "s_c7f847fc05dfc2": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "666ff6ef-bff7-49b1-894d-8c6f8060c75e",
+        "model": "claude-opus-4-8"
+      },
+      "human_author": "Hossam Ali <hossamm.ali1993@gmail.com>"
+    }
+  }
+}
