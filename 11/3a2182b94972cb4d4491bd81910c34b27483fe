@@ -1,0 +1,29 @@
+app/src/main/java/com/nuvio/tv/ui/screens/home/HomeScreen.kt
+  s_c7f847fc05dfc2::t_7cf19a455f90ed 538-545,548-549
+  s_c7f847fc05dfc2::t_bcab37f085ce38 574-576,582,585-586
+  s_c7f847fc05dfc2::t_c60a516fdc7e6f 587
+app/src/main/java/com/nuvio/tv/ui/screens/home/HomeTypeFilter.kt
+  s_c7f847fc05dfc2::t_a50e82dc188ccc 1-87
+app/src/test/java/com/nuvio/tv/ui/screens/home/HomeTypeFilterTest.kt
+  s_c7f847fc05dfc2::t_0f2f0354662fc3 1-124
+app/src/main/java/com/nuvio/tv/MainActivity.kt
+  s_c7f847fc05dfc2::t_acc214c28796d0 56-57,1168-1169,1172-1173,1190-1204,1246-1249,1769-1770,1777,1979-1994
+app/src/main/java/com/nuvio/tv/NewLookTopTabsScaffold.kt
+  s_c7f847fc05dfc2::t_3ddfdd56b19b0f 119-120
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "113a2182b94972cb4d4491bd81910c34b27483fe",
+  "prompts": {},
+  "sessions": {
+    "s_c7f847fc05dfc2": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "666ff6ef-bff7-49b1-894d-8c6f8060c75e",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Hossam Ali <hossamm.ali1993@gmail.com>"
+    }
+  }
+}
