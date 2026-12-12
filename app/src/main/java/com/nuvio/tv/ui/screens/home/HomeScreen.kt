@@ -535,10 +535,18 @@ private fun ModernHomeRoute(
             viewModel.preloadAdjacentItem(item)
         }
     }
+    // The Movies and Series tabs: Home's rows cut down to one type. Each starts at the top and
+    // leaves Home's own saved place alone.
+    val typeFilter by HomeTypeFilterState.filter.collectAsStateWithLifecycle()
+    val shownPresentation = remember(modernPresentation, typeFilter) {
+        modernPresentation.filteredFor(typeFilter)
+    }
+    val filtered = typeFilter != HomeTypeFilter.ALL
+    androidx.compose.runtime.key(typeFilter) {
     ModernHomeContent(
         uiState = uiState,
-        modernPresentation = modernPresentation,
-        focusState = focusState,
+        modernPresentation = shownPresentation,
+        focusState = if (filtered) HomeScreenFocusState() else focusState,
         scrollToTopTrigger = scrollToTopTrigger,
         enrichingItemId = enrichingItemId,
         enrichedPreviews = enrichedPreviews,
@@ -563,15 +571,19 @@ private fun ModernHomeRoute(
             { item -> viewModel.onItemFocus(item) }
         },
         onPreloadAdjacentItem = preloadAdjacentItem,
-        onSaveFocusState = saveModernFocusState,
-        onFocusedRowKeyChanged = remember(viewModel) {
-            { key: String? -> viewModel.setLiveFocusedRowKey(key) }
+        onSaveFocusState = if (filtered) NO_FOCUS_SAVE else saveModernFocusState,
+        onFocusedRowKeyChanged = remember(viewModel, filtered) {
+            { key: String? -> if (!filtered) viewModel.setLiveFocusedRowKey(key) }
         },
         onRequestLazyCatalogLoad = remember(viewModel) {
             { catalogKey: String -> viewModel.requestLazyCatalogLoad(catalogKey) }
         }
     )
+    }
 }
+
+private val NO_FOCUS_SAVE: (Int, Int, String?, Map<String, String>, Map<String, Int>, Map<String, String>, Int, Int) -> Unit =
+    { _, _, _, _, _, _, _, _ -> }
 
 @OptIn(ExperimentalTvMaterial3Api::class)
 @Composable

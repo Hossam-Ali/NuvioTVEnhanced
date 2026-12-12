@@ -53,6 +53,8 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CalendarMonth
 import androidx.compose.material.icons.filled.Explore
 import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.Movie
+import androidx.compose.material.icons.filled.Tv
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -1163,8 +1165,12 @@ open class MainActivity : ComponentActivity() {
                     val strNavLibrary = stringResource(R.string.nav_library)
                     val strNavCalendar = stringResource(R.string.nav_calendar)
                     val strNavSettings = stringResource(R.string.nav_settings)
+                    val strNavMovies = stringResource(R.string.nav_movies)
+                    val strNavSeries = stringResource(R.string.nav_series)
                     val drawerItems = remember(
                         strNavHome,
+                        strNavMovies,
+                        strNavSeries,
                         strNavDiscover,
                         strNavSearch,
                         strNavLibrary,
@@ -1179,6 +1185,21 @@ open class MainActivity : ComponentActivity() {
                                     route = Screen.Home.route,
                                     label = strNavHome,
                                     icon = Icons.Default.Home
+                                )
+                            )
+                            // Home cut down to films or to series.
+                            add(
+                                DrawerItem(
+                                    route = com.nuvio.tv.ui.screens.home.HomeTypeFilterState.MOVIES_TAB,
+                                    label = strNavMovies,
+                                    icon = Icons.Default.Movie
+                                )
+                            )
+                            add(
+                                DrawerItem(
+                                    route = com.nuvio.tv.ui.screens.home.HomeTypeFilterState.SERIES_TAB,
+                                    label = strNavSeries,
+                                    icon = Icons.Default.Tv
                                 )
                             )
                             if (discoverLocation == DiscoverLocation.IN_SIDEBAR) {
@@ -1222,7 +1243,10 @@ open class MainActivity : ComponentActivity() {
                             )
                         }
                     }
-                    val selectedDrawerRoute = drawerItems.firstOrNull { item ->
+                    val homeTypeFilter by com.nuvio.tv.ui.screens.home.HomeTypeFilterState.filter.collectAsState()
+                    val selectedDrawerRoute = if (currentRoute == Screen.Home.route) {
+                        com.nuvio.tv.ui.screens.home.HomeTypeFilterState.tabFor(homeTypeFilter)
+                    } else drawerItems.firstOrNull { item ->
                         currentRoute == item.route || currentRoute?.startsWith("${item.route}/") == true
                     }?.route
                     val selectedDrawerItem = drawerItems.firstOrNull { it.route == selectedDrawerRoute } ?: drawerItems.first()
@@ -1742,14 +1766,15 @@ private fun LegacySidebarScaffold(
                                     expanded = isExpanded,
                                     onClick = {
                                         keyboardController?.hide()
-                                        onNavigate(item.route)
+                                        onNavigate(com.nuvio.tv.ui.screens.home.HomeTypeFilterState.routeForTab(item.route))
+                                        val sameTab = selectedDrawerRoute == item.route
                                         navigateToDrawerRoute(
                                             navController = navController,
                                             currentRoute = currentRoute,
                                             targetRoute = item.route
                                         )
                                         drawerState.setValue(DrawerValue.Closed)
-                                        pendingContentFocusTransfer = currentRoute == item.route
+                                        pendingContentFocusTransfer = sameTab
                                     },
                                     modifier = Modifier.focusRequester(
                                         drawerItemFocusRequesters.getValue(item.route)
@@ -1948,6 +1973,22 @@ private fun LegacySidebarButton(
 
 
 internal fun navigateToDrawerRoute(
+    navController: NavHostController,
+    currentRoute: String?,
+    targetRoute: String
+) {
+    // Home, Movies and Series are one screen with a filter.
+    val homeFilter = com.nuvio.tv.ui.screens.home.HomeTypeFilterState.filterForTab(targetRoute)
+    if (homeFilter != null) {
+        val filterChanged = com.nuvio.tv.ui.screens.home.HomeTypeFilterState.set(homeFilter)
+        if (currentRoute == Screen.Home.route && filterChanged) return
+        navigateToNavRoute(navController, currentRoute, Screen.Home.route)
+        return
+    }
+    navigateToNavRoute(navController, currentRoute, targetRoute)
+}
+
+private fun navigateToNavRoute(
     navController: NavHostController,
     currentRoute: String?,
     targetRoute: String

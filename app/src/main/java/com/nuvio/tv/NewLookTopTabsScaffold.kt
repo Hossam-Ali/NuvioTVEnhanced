@@ -116,8 +116,8 @@ internal fun NewLookTopTabsScaffold(
                             selected = selectedDrawerRoute == item.route,
                             onClick = {
                                 keyboardController?.hide()
-                                onNavigate(item.route)
-                                val sameRoute = currentRoute == item.route
+                                onNavigate(com.nuvio.tv.ui.screens.home.HomeTypeFilterState.routeForTab(item.route))
+                                val sameRoute = selectedDrawerRoute == item.route
                                 navigateToDrawerRoute(
                                     navController = navController,
                                     currentRoute = currentRoute,
