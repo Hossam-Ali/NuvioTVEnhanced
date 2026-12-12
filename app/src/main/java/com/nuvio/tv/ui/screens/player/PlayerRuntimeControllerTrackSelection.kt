@@ -439,7 +439,7 @@ internal fun PlayerRuntimeController.toSubtitleConfiguration(subtitle: Subtitle)
         .build()
 }
 
-internal fun PlayerRuntimeController.selectAddonSubtitle(subtitle: Subtitle) {
+internal fun PlayerRuntimeController.selectAddonSubtitle(subtitle: Subtitle, forceReload: Boolean = false) {
     // Any subtitle choice replaces subtitles made from the audio, on both engines.
     if (isAudioTranscriptionActive()) stopAudioTranscription()
     logSwitchTrace(
@@ -449,6 +449,7 @@ internal fun PlayerRuntimeController.selectAddonSubtitle(subtitle: Subtitle) {
     if (isUsingMpvEngine()) {
         val currentlySelected = _uiState.value.selectedAddonSubtitle
         if (
+            !forceReload &&
             currentlySelected?.id == subtitle.id &&
             currentlySelected.url == subtitle.url &&
             isMpvAddonSubtitleTrackActive(subtitle)

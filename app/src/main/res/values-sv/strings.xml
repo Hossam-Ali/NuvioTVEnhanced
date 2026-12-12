@@ -271,7 +271,6 @@
     <string name="settings_layout">Layout</string>
     <string name="settings_content_discovery">Innehåll och upptäckt</string>
     <string name="settings_content_discovery_subtitle">Tillägg, insticksmoduler, kataloger och källor till nytt innehåll</string>
-    <string name="settings_content_discovery_addons_subtitle">Hantera tillägg, katalogordning och samlingar</string>
     <string name="settings_content_discovery_plugins_subtitle">Hantera kodförråd och uppspelningskällor</string>
     <string name="settings_plugins">Insticksmoduler</string>
     <string name="settings_plugins_subtitle">Kodförråd och leverantörer</string>
@@ -3856,26 +3855,6 @@
     <string name="party_phone_chat_note">Öppna Visningsgrupp med den här profilen på telefonen för att chatta.</string>
 
 
-    <!-- audio_sync_strings.xml -->
-    <string name="audio_sync_setting_title">Synkronisera undertexter med ljudet</string>
-    <string name="audio_sync_setting_description">Anpassar undertexterna efter dialogen när den automatiska synkroniseringen inte hittar en tillförlitlig träff.</string>
-    <string name="audio_sync_model_title">Talmodell för engelska (%1$d MB)</string>
-    <string name="audio_sync_model_description">Valfri. Känner igen engelskt tal och jämför det med externa engelska undertexter för snabbare och mer exakt synkronisering. Kräver mer processorkraft och minne.</string>
-    <string name="audio_sync_model_downloading">Hämtar… %1$d %%</string>
-    <string name="audio_sync_model_ready">Hämtad. Om uppspelningen hackar kan du ta bort modellen och synkronisera enbart genom att känna av när någon talar.</string>
-    <string name="audio_sync_model_failed">Hämtningen misslyckades. Välj för att försöka igen. Det går fortfarande att känna av när någon talar.</string>
-    <string name="audio_sync_model_download">Hämta</string>
-    <string name="audio_sync_model_delete">Ta bort</string>
-    <string name="audio_sync_sampling_title">Förhandsanalys av ljud</string>
-    <string name="audio_sync_sampling_description">Lyssnar på kommande dialog så att undertexterna kan synkroniseras snabbare.</string>
-    <string name="audio_sync_sampling_off">Av</string>
-    <string name="audio_sync_sampling_low">Låg</string>
-    <string name="audio_sync_sampling_high">Hög</string>
-    <string name="audio_sync_sampling_off_description">Lyssnar bara på det som spelas upp, så synkroniseringen tar längre tid. Fungerar inte med mpv.</string>
-    <string name="audio_sync_sampling_low_description">Lyssnar i förväg på några scener med dialog via en extra anslutning och hämtar upp till 75 MB per titel. Används även i stället för Hög på nätverk med dataprissättning.</string>
-    <string name="audio_sync_sampling_high_description">Snabbast synkronisering. Lyssnar i förväg på fler scener via flera anslutningar, hämtar vanligtvis upp till 150 MB per titel och kräver mer processorkraft. Vissa servrar begränsar antalet anslutningar.</string>
-    <string name="licenses_attributions_audio_sync_title">Synkronisering av undertexter med ljud</string>
-    <string name="licenses_attributions_audio_sync_body">För att upptäcka tal används modellvikter från Silero VAD v5 (MIT, Silero Team). Den valfria taligenkänningen använder sherpa-onnx (Apache-2.0, k2-fsa) och dess engelska modell Zipformer GigaSpeech (Apache-2.0). Fullständiga licensmeddelanden medföljer appen i licenses/audio_sync_NOTICE.md.</string>
 
     <!-- strings_ratings.xml -->
     <string name="rating_rate">Betygsätt</string>

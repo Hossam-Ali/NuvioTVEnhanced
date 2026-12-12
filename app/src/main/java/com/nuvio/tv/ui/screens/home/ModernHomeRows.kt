@@ -1643,7 +1643,7 @@ private fun ModernCarouselCard(
                 .recompositionHighlighter()
         ) {
             renderCard()
-            run {
+            if (item.title.isNotBlank()) {
                 val resolvedLabelTitleStyle = remember(item.title, labelTitleStyle) {
                     labelTitleStyle.copy(textDirection = item.title.contentTextDirection())
                 }

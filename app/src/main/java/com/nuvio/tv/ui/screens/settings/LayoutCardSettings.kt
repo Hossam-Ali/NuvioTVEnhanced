@@ -204,7 +204,7 @@ internal fun LayoutContinueWatchingSection(
 
 internal fun LayoutSettingsUiState.focusedPosterHasOptions(): Boolean {
     val modernLandscape = selectedLayout == HomeLayout.MODERN && modernLandscapePostersEnabled
-    return selectedLayout != HomeLayout.GRID && (!modernLandscape || AppFeaturePolicy.inAppTrailerPlaybackEnabled)
+    return !modernLandscape || AppFeaturePolicy.inAppTrailerPlaybackEnabled
 }
 
 @Composable

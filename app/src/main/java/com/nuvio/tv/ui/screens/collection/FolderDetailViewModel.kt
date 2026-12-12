@@ -287,7 +287,7 @@ class FolderDetailViewModel @Inject constructor(
 
             val viewMode = collection?.viewMode ?: FolderViewMode.TABBED_GRID
             val useShimmerPlaceholders = viewMode == FolderViewMode.FOLLOW_LAYOUT &&
-                (homeLayout == HomeLayout.MODERN || homeLayout == HomeLayout.CLASSIC)
+                (homeLayout == HomeLayout.MODERN)
 
             val sourceTabs = folder.sources.map { source ->
                 val (name, typeLabel, rawType) = when (source) {
@@ -381,7 +381,7 @@ class FolderDetailViewModel @Inject constructor(
                         AppFeaturePolicy.inAppTrailerPlaybackEnabled,
                     focusedPosterBackdropTrailerMuted = focusedPosterBackdropTrailerMuted,
                     focusedPosterBackdropTrailerPlaybackTarget = focusedPosterBackdropTrailerPlaybackTarget,
-                    classicFocusGradientEnabled = classicFocusGradientEnabled && homeLayout == HomeLayout.CLASSIC,
+                    classicFocusGradientEnabled = false,
                     posterCardWidthDp = posterCardWidthDp,
                     posterCardHeightDp = posterCardHeightDp,
                     posterCardCornerRadiusDp = posterCardCornerRadiusDp,
@@ -462,7 +462,7 @@ class FolderDetailViewModel @Inject constructor(
         if (state.viewMode != FolderViewMode.FOLLOW_LAYOUT) return
         val sourceTabs = state.tabs.filter { !it.isAllTab }
         val loadedRows = sourceTabs.mapNotNull { it.catalogRow }
-        val useShimmer = state.homeLayout == HomeLayout.MODERN || state.homeLayout == HomeLayout.CLASSIC
+        val useShimmer = state.homeLayout == HomeLayout.MODERN
 
         // Build rows including placeholder shimmer rows for tabs still loading (Modern/Classic)
         val builtRows = if (useShimmer) {

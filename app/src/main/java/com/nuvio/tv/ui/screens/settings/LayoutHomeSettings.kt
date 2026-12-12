@@ -47,9 +47,6 @@ import com.nuvio.tv.R
 import com.nuvio.tv.domain.model.DiscoverLocation
 import com.nuvio.tv.domain.model.HomeImdbRatingsVisibility
 import com.nuvio.tv.domain.model.HomeLayout
-import com.nuvio.tv.ui.components.ClassicLayoutPreview
-import com.nuvio.tv.ui.components.GridLayoutPreview
-import com.nuvio.tv.ui.components.ModernLayoutPreview
 
 @Composable
 internal fun LayoutHomeLayoutSection(
@@ -70,59 +67,6 @@ internal fun LayoutHomeLayoutSection(
         )
     }
 
-    if (uiState.selectedLayout == HomeLayout.CLASSIC) {
-        SettingsToggleRow(
-            title = stringResource(R.string.layout_classic_focus_gradient),
-            subtitle = stringResource(R.string.layout_classic_focus_gradient_sub),
-            checked = uiState.classicFocusGradientEnabled,
-            onToggle = {
-                onEvent(LayoutSettingsEvent.SetClassicFocusGradientEnabled(!uiState.classicFocusGradientEnabled))
-            }
-        )
-    }
-
-    if (uiState.selectedLayout != HomeLayout.MODERN) {
-        SettingsToggleRow(
-            title = stringResource(R.string.layout_show_hero),
-            subtitle = stringResource(R.string.layout_show_hero_sub),
-            checked = uiState.heroSectionEnabled,
-            onToggle = { onEvent(LayoutSettingsEvent.SetHeroSectionEnabled(!uiState.heroSectionEnabled)) }
-        )
-        if (uiState.heroSectionEnabled && uiState.availableCatalogs.isNotEmpty()) {
-            Text(
-                text = stringResource(R.string.layout_hero_catalogs),
-                style = MaterialTheme.typography.labelLarge,
-                color = NuvioTheme.colors.TextSecondary
-            )
-            Text(
-                text = stringResource(R.string.layout_hero_catalogs_sub),
-                style = MaterialTheme.typography.bodySmall,
-                color = NuvioTheme.colors.TextTertiary
-            )
-            val firstHeroCatalogFocusRequester = remember { FocusRequester() }
-            LazyRow(
-                modifier = Modifier.settingsOptionRow(firstHeroCatalogFocusRequester),
-                contentPadding = PaddingValues(end = NuvioTheme.spacing.sm),
-                horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)
-            ) {
-                itemsIndexed(
-                    items = uiState.availableCatalogs,
-                    key = { _, catalog -> catalog.key }
-                ) { catalogIndex, catalog ->
-                    CatalogChip(
-                        catalogInfo = catalog,
-                        isSelected = catalog.key in uiState.heroCatalogKeys,
-                        onClick = { onEvent(LayoutSettingsEvent.ToggleHeroCatalog(catalog.key)) },
-                        modifier = if (catalogIndex == 0) {
-                            Modifier.focusRequester(firstHeroCatalogFocusRequester)
-                        } else {
-                            Modifier
-                        }
-                    )
-                }
-            }
-        }
-    }
 }
 
 @Composable
@@ -187,8 +131,7 @@ internal fun LayoutHomeContentSection(
     // Grid only shows descriptions in the hero carousel, Classic also in expanded cards.
     if (
         uiState.selectedLayout == HomeLayout.MODERN ||
-        uiState.heroSectionEnabled ||
-        (uiState.selectedLayout == HomeLayout.CLASSIC && uiState.focusedPosterBackdropExpandEnabled)
+        uiState.heroSectionEnabled
     ) {
         SettingsToggleRow(
             title = stringResource(R.string.layout_hero_description_auto_scroll),
@@ -208,7 +151,7 @@ internal fun LayoutHomeContentSection(
     )
     // "Recently added" lives on the Modern and Classic homes; its rows are picked in the home
     // editor, its period here too so settings search can reach it.
-    if (uiState.selectedLayout != HomeLayout.GRID) {
+    run {
         val recentlyAddedPeriod by com.nuvio.tv.core.poster.RecentlyAddedPreferences.periodDays.collectAsState()
         var showRecentlyAddedPeriod by remember { mutableStateOf(false) }
         SettingsActionRow(

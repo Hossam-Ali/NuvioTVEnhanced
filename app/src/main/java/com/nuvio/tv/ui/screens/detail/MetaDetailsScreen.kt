@@ -2,6 +2,7 @@ package com.nuvio.tv.ui.screens.detail
 
 import com.nuvio.tv.ui.util.isRtlLayout
 import com.nuvio.tv.ui.components.LocalPlaybackAvailability
+import com.nuvio.tv.ui.navigation.DetailEntryEpisodeFocus
 import com.nuvio.tv.ui.navigation.LocalDetailChildClosedEpoch
 import com.nuvio.tv.ui.navigation.LocalDetailChildOverlayVisible
 import android.widget.Toast
@@ -174,6 +175,7 @@ private fun formatDetailYearRange(releaseInfo: String?): String? {
 @Composable
 fun MetaDetailsScreen(
     viewModel: MetaDetailsViewModel = hiltViewModel(),
+    entryEpisodeFocus: DetailEntryEpisodeFocus? = null,
     returnFocusSeason: Int? = null,
     returnFocusEpisode: Int? = null,
     returnFocusAllowSeasonAdvance: Boolean = true,

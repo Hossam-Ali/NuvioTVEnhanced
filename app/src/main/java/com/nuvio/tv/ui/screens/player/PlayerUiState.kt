@@ -126,6 +126,7 @@ data class PlayerUiState(
     val showAudioOverlay: Boolean = false,
     val showSubtitleOverlay: Boolean = false,
     val showSubtitleStylePanel: Boolean = false,
+    val subtitleSyncPanel: SubtitleSyncPanelState? = null,
     val showSubtitleTimingDialog: Boolean = false,
     val showSubtitleDelayOverlay: Boolean = false,
     val subtitleDelayMs: Int = 0,
@@ -383,6 +384,10 @@ sealed class PlayerEvent {
     data object OnDisableSubtitles : PlayerEvent()
     /** Make subtitles from the audio with AI, instead of any subtitle. */
     data object OnTranscribeAudio : PlayerEvent()
+    data object OnToggleSubtitles : PlayerEvent()
+    data object OnOpenSubtitleSyncPanel : PlayerEvent()
+    data object OnDismissSubtitleSyncPanel : PlayerEvent()
+    data class OnApplySubtitleSyncAction(val action: SubtitleSyncAction) : PlayerEvent()
     data class OnSelectAddonSubtitle(val subtitle: Subtitle) : PlayerEvent()
     data class OnSetPlaybackSpeed(val speed: Float) : PlayerEvent()
     data object OnToggleControls : PlayerEvent()

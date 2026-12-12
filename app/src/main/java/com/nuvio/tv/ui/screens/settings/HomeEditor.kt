@@ -119,7 +119,7 @@ private fun HomeEditor(uiState: LayoutSettingsUiState, onEvent: (LayoutSettingsE
     val firstFocus = remember { FocusRequester() }
     val isModern = uiState.selectedLayout == HomeLayout.MODERN
     // "Recently added" is a row on the Modern and Classic homes; Grid has no rows.
-    val hasRecentlyAdded = uiState.selectedLayout != HomeLayout.GRID
+    val hasRecentlyAdded = true
 
     LaunchedEffect(order.isLoading) {
         if (!order.isLoading) runCatching { firstFocus.requestFocus() }

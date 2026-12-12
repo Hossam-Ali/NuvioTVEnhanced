@@ -32,10 +32,10 @@ class HomeSetupServiceTest {
         every { collections.importFromJson(any()) } returns emptyList()
         val result = service.import(
             """{"format":"nuvio-home-setup","version":1,
-                "home":{"layout":"GRID","landscapePosters":true,"rowOrder":["a","b","c"],"hiddenRows":["b"],"rowTitles":{"a":"Mine"}}}"""
+                "home":{"layout":"MODERN","landscapePosters":true,"rowOrder":["a","b","c"],"hiddenRows":["b"],"rowTitles":{"a":"Mine"}}}"""
         )
         assertEquals(3, result.rows)
-        coVerify { layout.setLayout(HomeLayout.GRID) }
+        coVerify { layout.setLayout(HomeLayout.MODERN) }
         coVerify { layout.setModernLandscapePostersEnabled(true) }
         coVerify { layout.setHomeCatalogOrderKeys(listOf("a", "b", "c")) }
         coVerify { layout.setDisabledHomeCatalogKeys(listOf("b")) }

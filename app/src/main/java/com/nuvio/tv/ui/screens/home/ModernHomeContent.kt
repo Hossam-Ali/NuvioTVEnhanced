@@ -129,6 +129,9 @@ fun ModernHomeContent(
     trailerPreviewAudioUrls: Map<String, String> = emptyMap(),
     onNavigateToDetail: (String, String, String) -> Unit,
     onContinueWatchingClick: (ContinueWatchingItem) -> Unit,
+    onContinueWatchingDetails: (ContinueWatchingItem) -> Unit = { item ->
+        onNavigateToDetail(item.contentId(), item.contentType(), "")
+    },
     onContinueWatchingStartFromBeginning: (ContinueWatchingItem) -> Unit = {},
     onContinueWatchingPlayManually: (ContinueWatchingItem) -> Unit = {},
     showContinueWatchingManualPlayOption: Boolean = false,
@@ -1191,12 +1194,8 @@ fun ModernHomeContent(
                 // here); the hero's Resume button always plays straight away.
                 onContinueWatchingClick = { item ->
                     if (uiState.continueWatchingClickAction.opensDetails(item)) {
-                        when (item) {
-                            is ContinueWatchingItem.InProgress ->
-                                onNavigateToDetail(item.progress.contentId, item.progress.contentType, "")
-                            is ContinueWatchingItem.NextUp ->
-                                onNavigateToDetail(item.info.contentId, item.info.contentType, "")
-                        }
+                        // Opens on the Next Up episode when there is one.
+                        onContinueWatchingDetails(item)
                     } else {
                         onContinueWatchingClick(item)
                     }
@@ -1280,7 +1279,7 @@ fun ModernHomeContent(
                 optionsItem.value = null
             },
             onDetails = {
-                onNavigateToDetail(selectedOptionsItem.contentId(), selectedOptionsItem.contentType(), "")
+                onContinueWatchingDetails(selectedOptionsItem)
                 optionsItem.value = null
             },
             onStartFromBeginning = {

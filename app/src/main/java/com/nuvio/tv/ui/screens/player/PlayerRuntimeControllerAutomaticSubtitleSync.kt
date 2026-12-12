@@ -5,9 +5,6 @@ import androidx.media3.common.C
 import androidx.media3.common.MimeTypes
 import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.extractor.ExtractorsFactory
-import com.nuvio.tv.ui.screens.player.audiosync.AudioSyncFallback
-import com.nuvio.tv.ui.screens.player.audiosync.AudioSyncSettings
-import com.nuvio.tv.ui.screens.player.audiosync.AudioSyncTaps
 import com.nuvio.tv.domain.model.Subtitle
 import com.nuvio.tv.ui.screens.player.autosync.AutoSyncAnalysisOutcome
 import com.nuvio.tv.ui.screens.player.autosync.AutoSyncCandidateScope
@@ -25,6 +22,7 @@ import com.nuvio.tv.ui.screens.player.autosync.applyAutoSyncSidecarTimeline
 import com.nuvio.tv.ui.screens.player.autosync.maxAlignmentShiftMs
 import com.nuvio.tv.ui.screens.player.autosync.replaceAutoSyncSidecarSubtitle
 import com.nuvio.tv.ui.screens.player.autosync.searchAfterSelectedFailed
+import com.nuvio.tv.ui.screens.player.autosync.toAutoSyncDetails
 import java.io.File
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
@@ -47,13 +45,7 @@ internal fun PlayerRuntimeController.autoSyncExtractorsFactory(
 ): ExtractorsFactory {
     AutoSyncPreferences.ensureLoaded(context)
     if (!AutoSyncPreferences.isEnabled(context)) return delegate
-    AudioSyncFallback.initialize(context)
-    val audioDelegate = if (AudioSyncSettings.fallbackEnabled.value) {
-        AudioSyncTaps.wrapExtractors(delegate, url)
-    } else {
-        delegate
-    }
-    val factory = AutoSyncExtractorsFactory(delegate = audioDelegate, sourceKey = url)
+    val factory = AutoSyncExtractorsFactory(delegate = delegate, sourceKey = url)
     prefetchAutoSyncIndex(url, headers)
     return factory
 }
@@ -78,7 +70,6 @@ internal fun PlayerRuntimeController.runSelectedAutomaticSubtitleSync(subtitle: 
 internal fun PlayerRuntimeController.cancelAutomaticSubtitleSync() {
     automaticSubtitleSyncJob?.cancel()
     automaticSubtitleSyncJob = null
-    AudioSyncFallback.stop(this)
 }
 
 internal fun PlayerRuntimeController.maybeRunAutomaticSubtitleSync(
@@ -91,6 +82,12 @@ internal fun PlayerRuntimeController.maybeRunAutomaticSubtitleSync(
     if (!currentStreamUrl.startsWith("http://", ignoreCase = true) &&
         !currentStreamUrl.startsWith("https://", ignoreCase = true)
     ) {
+        return
+    }
+    val override = autoSyncOverrides[selectedSubtitle.url]
+    if (override == AutoSyncOverride.DISABLED) {
+        cancelAutomaticSubtitleSync()
+        AutoSyncSyncedSubtitle.mark(selectedSubtitle.url, AutoSyncState.DISABLED)
         return
     }
     if (
@@ -118,7 +115,6 @@ internal fun PlayerRuntimeController.maybeRunAutomaticSubtitleSync(
     }
 
     automaticSubtitleSyncJob?.cancel()
-    AudioSyncFallback.stop(this)
 
     val sourceUrlAtStart = currentStreamUrl
     val sourceHeadersAtStart = currentHeaders.toMap()
@@ -146,8 +142,6 @@ internal fun PlayerRuntimeController.maybeRunAutomaticSubtitleSync(
         .setTrackTypeDisabled(C.TRACK_TYPE_TEXT, true)
         .build()
 
-    val audioFallback = AudioSyncFallback.of(this)
-    audioFallback?.arm()
     val statusRun = AutoSyncSyncedSubtitle.start(selectedUrl)
 
     automaticSubtitleSyncJob = scope.launch {
@@ -168,7 +162,7 @@ internal fun PlayerRuntimeController.maybeRunAutomaticSubtitleSync(
             selectedBodyDeferred.complete(body)
         }
         // The user can switch to a built-in track, turn subtitles off or open another stream while
-        // this runs; the fallbacks below must then leave their choice alone.
+        // this runs; the steps below must then leave their choice alone.
         fun stillRelevant(): Boolean =
             currentStreamUrl == sourceUrlAtStart &&
                 _uiState.value.selectedAddonSubtitle?.url == selectedUrl
@@ -201,9 +195,7 @@ internal fun PlayerRuntimeController.maybeRunAutomaticSubtitleSync(
                 onReferenceReady = {},
                 onAnalysisOutcome = { outcome -> analysisOutcome = outcome },
             )
-            var resolved = search(
-                withAlternatives = candidateScope == AutoSyncCandidateScope.STARTUP_SEARCH,
-            )
+            var resolved = search(withAlternatives = candidateScope == AutoSyncCandidateScope.STARTUP_SEARCH)
             if (
                 resolved == null && stillRelevant() &&
                 candidateScope.searchAfterSelectedFailed(analysisOutcome)
@@ -220,16 +212,10 @@ internal fun PlayerRuntimeController.maybeRunAutomaticSubtitleSync(
                 if (activeSidecarSubtitleKey == null) {
                     startSidecarAddonSubtitle(selectedSubtitle)
                 }
-                val audioTakesOver = analysisOutcome != AutoSyncAnalysisOutcome.SUBTITLE_UNAVAILABLE &&
-                    audioFallback?.takeOver(selectedUrl) == true
-                if (!audioTakesOver) {
-                    audioFallback?.disarm()
-                    AutoSyncSyncedSubtitle.mark(selectedUrl, analysisOutcome.failureState())
-                }
+                AutoSyncSyncedSubtitle.mark(selectedUrl, analysisOutcome.failureState())
                 return@launch
             }
 
-            audioFallback?.disarm()
             if (currentStreamUrl != sourceUrlAtStart) return@launch
             val activeSubtitleUrl = _uiState.value.selectedAddonSubtitle?.url
             if (activeSubtitleUrl != selectedUrl && activeSubtitleUrl != resolved.subtitleUrl) {
@@ -303,6 +289,9 @@ internal fun PlayerRuntimeController.maybeRunAutomaticSubtitleSync(
                 rememberAddonSubtitleSelection(chosenSubtitle)
             }
             if (!resolved.reused) setSubtitleDelayMs(targetMs = 0, showOverlay = false)
+            AutoSyncSyncedSubtitle.publish(
+                resolved.timeline.toAutoSyncDetails(chosenSubtitle.url, applied = withinToleranceMs == null),
+            )
             AutoSyncSyncedSubtitle.mark(
                 chosenSubtitle.url,
                 if (withinToleranceMs != null) AutoSyncState.NOT_NEEDED else AutoSyncState.SYNCED,
@@ -310,7 +299,6 @@ internal fun PlayerRuntimeController.maybeRunAutomaticSubtitleSync(
         } catch (cancel: CancellationException) {
             throw cancel
         } catch (error: Throwable) {
-            audioFallback?.disarm()
             Log.w(PlayerRuntimeController.TAG, "AUTO_SYNC_V2 failed", error)
             if (!stillRelevant()) return@launch
             if (activeSidecarSubtitleKey == null) {
@@ -344,19 +332,12 @@ private fun PlayerRuntimeController.runMpvAutomaticSubtitleSync(
         .distinctBy { it.url }
     val candidateByUrl = candidatesAtStart.associateBy { it.url }
 
-    AudioSyncFallback.stop(this)
-    // Audio sync fallback: on mpv it hears the film through sampled spots only.
-    val audioFallback = AudioSyncFallback.of(this)
-    audioFallback?.arm()
     val statusRun = AutoSyncSyncedSubtitle.start(selectedUrl)
 
     automaticSubtitleSyncJob = scope.launch {
         fun streamUnchanged(): Boolean =
             currentStreamUrl == sourceUrlAtStart && isUsingMpvEngine()
 
-        // Every way out of this run disarms the fallback, unless it took over the subtitle. A
-        // cancelled run leaves it alone: the run that replaced it has armed it again.
-        var audioTookOver = false
         try {
             Log.d(
                 PlayerRuntimeController.TAG,
@@ -384,9 +365,7 @@ private fun PlayerRuntimeController.runMpvAutomaticSubtitleSync(
                 onAnalysisOutcome = { outcome -> analysisOutcome = outcome },
                 allowLiveReference = false,
             )
-            var resolved = search(
-                withAlternatives = candidateScope == AutoSyncCandidateScope.STARTUP_SEARCH,
-            )
+            var resolved = search(withAlternatives = candidateScope == AutoSyncCandidateScope.STARTUP_SEARCH)
             if (
                 resolved == null && streamUnchanged() &&
                 _uiState.value.selectedAddonSubtitle?.url == selectedUrl &&
@@ -407,11 +386,7 @@ private fun PlayerRuntimeController.runMpvAutomaticSubtitleSync(
             if (resolved == null) {
                 Log.d(PlayerRuntimeController.TAG, "AUTO_SYNC_V2 mpv no match outcome=$analysisOutcome")
                 if (activeSubtitleUrl == selectedUrl) {
-                    audioTookOver = analysisOutcome != AutoSyncAnalysisOutcome.SUBTITLE_UNAVAILABLE &&
-                        audioFallback?.takeOver(selectedUrl) == true
-                    if (!audioTookOver) {
-                        AutoSyncSyncedSubtitle.mark(selectedUrl, analysisOutcome.failureState())
-                    }
+                    AutoSyncSyncedSubtitle.mark(selectedUrl, analysisOutcome.failureState())
                 }
                 return@launch
             }
@@ -460,6 +435,9 @@ private fun PlayerRuntimeController.runMpvAutomaticSubtitleSync(
             }
             if (!withinTolerance) updateMpvAvailableTracks()
             if (!resolved.reused) setSubtitleDelayMs(targetMs = 0, showOverlay = false)
+            AutoSyncSyncedSubtitle.publish(
+                resolved.timeline.toAutoSyncDetails(chosenSubtitle.url, applied = !withinTolerance),
+            )
             AutoSyncSyncedSubtitle.mark(
                 chosenSubtitle.url,
                 if (withinTolerance) AutoSyncState.NOT_NEEDED else AutoSyncState.SYNCED,
@@ -479,15 +457,13 @@ private fun PlayerRuntimeController.runMpvAutomaticSubtitleSync(
             if (streamUnchanged() && _uiState.value.selectedAddonSubtitle?.url == selectedUrl) {
                 AutoSyncSyncedSubtitle.mark(selectedUrl, AutoSyncState.FAILED)
             }
-        } finally {
-            if (!audioTookOver && isActive) audioFallback?.disarm()
         }
     }.also { job ->
         job.invokeOnCompletion { AutoSyncSyncedSubtitle.end(statusRun) }
     }
 }
 
-private fun PlayerRuntimeController.isLibassAddonSubtitle(subtitle: Subtitle): Boolean =
+internal fun PlayerRuntimeController.isLibassAddonSubtitle(subtitle: Subtitle): Boolean =
     PlayerSubtitleUtils.mimeTypeFromUrl(subtitle.url) == MimeTypes.TEXT_SSA &&
         _exoPlayer?.getAssHandlerCompat() != null
 
@@ -627,6 +603,9 @@ private fun PlayerRuntimeController.runLibassAutomaticSubtitleSync(
                 rememberAddonSubtitleSelection(chosenSubtitle)
             }
             if (!resolved.reused) setSubtitleDelayMs(targetMs = 0, showOverlay = false)
+            AutoSyncSyncedSubtitle.publish(
+                resolved.timeline.toAutoSyncDetails(chosenSubtitle.url, applied = !withinTolerance),
+            )
             AutoSyncSyncedSubtitle.mark(
                 chosenSubtitle.url,
                 if (withinTolerance) AutoSyncState.NOT_NEEDED else AutoSyncState.SYNCED,

@@ -1891,18 +1891,7 @@ fun PlayerRuntimeController.onEvent(
                 stage = "event-select-subtitle-internal",
                 message = "index=${event.index}"
             )
-            autoSubtitleSelected = true
-            pendingAddonSubtitleLanguage = null
-            pendingAddonSubtitleTrackId = null
-            pendingAudioSelectionAfterSubtitleRefresh = null
-            resetSubtitleAutoSyncState()
-            cancelAutomaticSubtitleSync() // AutoSync hook
-            if (_uiState.value.serverSubtitleTracks.isNotEmpty()) {
-                selectServerSubtitle(event.index)
-            } else {
-                rememberInternalSubtitleSelection(event.index)
-                selectSubtitleTrack(event.index)
-            }
+            selectInternalSubtitleByUser(event.index)
             _uiState.update {
                 it.copy(
                     showSubtitleOverlay = true,
@@ -1931,15 +1920,7 @@ fun PlayerRuntimeController.onEvent(
                 stage = "event-disable-subtitles",
                 message = "selectedSubtitleIndex=${_uiState.value.selectedSubtitleTrackIndex}"
             )
-            autoSubtitleSelected = true
-            pendingAddonSubtitleLanguage = null
-            pendingAddonSubtitleTrackId = null
-            pendingAudioSelectionAfterSubtitleRefresh = null
-            resetSubtitleAutoSyncState()
-            cancelAutomaticSubtitleSync() // AutoSync hook
-            rememberSubtitleDisabled()
-            disableSubtitles()
-            if (hasBurnedInServerSubtitle) clearServerSubtitle()
+            disableSubtitlesByUser()
             _uiState.update {
                 it.copy(
                     showSubtitleOverlay = true,
@@ -1957,11 +1938,7 @@ fun PlayerRuntimeController.onEvent(
                 stage = "event-select-subtitle-addon",
                 message = "addonId=${event.subtitle.id} addonLang=${event.subtitle.lang} addonName=${event.subtitle.addonName}"
             )
-            autoSubtitleSelected = true
-            rememberAddonSubtitleSelection(event.subtitle)
-            selectAddonSubtitle(event.subtitle)
-            if (hasBurnedInServerSubtitle) clearServerSubtitle()
-            runSelectedAutomaticSubtitleSync(event.subtitle) // AutoSync hook
+            selectAddonSubtitleByUser(event.subtitle)
             _uiState.update {
                 it.copy(
                     showSubtitleOverlay = true,
@@ -2030,9 +2007,14 @@ fun PlayerRuntimeController.onEvent(
                 )
             }
         }
+        PlayerEvent.OnToggleSubtitles -> toggleSubtitlesFromControls()
+        PlayerEvent.OnOpenSubtitleSyncPanel -> openSubtitleSyncPanel()
+        PlayerEvent.OnDismissSubtitleSyncPanel -> _uiState.update { it.copy(subtitleSyncPanel = null) }
+        is PlayerEvent.OnApplySubtitleSyncAction -> applySubtitleSyncAction(event.action)
         PlayerEvent.OnShowSubtitleOverlay -> {
             _uiState.update {
                 it.copy(
+                    subtitleSyncPanel = null,
                     showSubtitleOverlay = true,
                     showAudioOverlay = false,
                     showSubtitleStylePanel = false,
@@ -2193,6 +2175,7 @@ fun PlayerRuntimeController.onEvent(
                 it.copy(
                     showAudioOverlay = false,
                     showSubtitleOverlay = false,
+                    subtitleSyncPanel = null,
                     showSubtitleStylePanel = false,
                     showSubtitleTimingDialog = false,
                     showSpeedDialog = false,
