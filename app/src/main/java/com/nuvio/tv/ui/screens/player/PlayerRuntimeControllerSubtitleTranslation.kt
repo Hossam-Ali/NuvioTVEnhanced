@@ -41,6 +41,8 @@ internal fun PlayerRuntimeController.observeSubtitleTranslation() {
                         when (event.code) {
                             SubtitleTranslationException.Code.Auth ->
                                 context.getString(R.string.subtitle_ai_translation_error_key, event.provider.label)
+                            SubtitleTranslationException.Code.Credit ->
+                                context.getString(R.string.subtitle_ai_translation_error_credit, event.provider.label)
                             SubtitleTranslationException.Code.Model ->
                                 context.getString(R.string.subtitle_ai_translation_error_model, event.model)
                             SubtitleTranslationException.Code.Rate ->

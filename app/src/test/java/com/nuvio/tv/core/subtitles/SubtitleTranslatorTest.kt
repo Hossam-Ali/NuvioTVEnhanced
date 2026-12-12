@@ -286,6 +286,15 @@ class SubtitleTranslatorTest {
         assertEquals(SubtitleTranslationException.Code.Auth, classifySubtitleTranslationFailure(401, "").code)
         assertEquals(SubtitleTranslationException.Code.Model, classifySubtitleTranslationFailure(404, "").code)
         assertEquals(SubtitleTranslationException.Code.Rate, classifySubtitleTranslationFailure(429, "").code)
+        // A spent OpenRouter key is a 403, but it is the credit, not the key.
+        val spent = classifySubtitleTranslationFailure(
+            403,
+            """{"error":{"message":"Key limit exceeded (total limit). Manage it using https://openrouter.ai/settings/keys","code":403}}"""
+        )
+        assertEquals(SubtitleTranslationException.Code.Credit, spent.code)
+        assertEquals(true, spent.isFatal)
+        assertEquals(SubtitleTranslationException.Code.Credit, classifySubtitleTranslationFailure(402, "").code)
+        assertEquals(SubtitleTranslationException.Code.Auth, classifySubtitleTranslationFailure(403, "").code)
         assertEquals(SubtitleTranslationException.Code.Network, classifySubtitleTranslationFailure(500, "").code)
         assertTrue(classifySubtitleTranslationFailure(400, "{\"error\":{\"message\":\"API key expired\"}}").isFatal)
     }

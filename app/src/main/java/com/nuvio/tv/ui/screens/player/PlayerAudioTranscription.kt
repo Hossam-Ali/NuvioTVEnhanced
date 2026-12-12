@@ -238,6 +238,8 @@ internal fun PlayerRuntimeController.startAudioTranscription(targetLanguage: Str
         val slots = Semaphore(PARALLEL_REQUESTS)
         val reader = AudioClipReader(context, url, headers, audioLanguage, audioPosition, mayRead::get)
         val failures = java.util.concurrent.atomic.AtomicInteger(0)
+        // The cause of a failure the user has to fix, for the message shown when transcription stops.
+        val fatalCode = java.util.concurrent.atomic.AtomicReference<SubtitleTranslationException.Code?>(null)
         try {
             reader.awaitTurn()
             if (!reader.open()) {
@@ -296,7 +298,10 @@ internal fun PlayerRuntimeController.startAudioTranscription(targetLanguage: Str
                         session.fail(range)
                         val count = failures.incrementAndGet()
                         Log.w(PlayerRuntimeController.TAG, "Transcription of ${clip.startMs}ms failed: ${error.message}")
-                        if (error is SubtitleTranslationException && error.isFatal) failures.set(MAX_FAILURES_IN_A_ROW)
+                        if (error is SubtitleTranslationException && error.isFatal) {
+                            fatalCode.set(error.code)
+                            failures.set(MAX_FAILURES_IN_A_ROW)
+                        }
                         delay(2_000L * count)
                     } finally {
                         if (!near) slots.release()
@@ -305,7 +310,15 @@ internal fun PlayerRuntimeController.startAudioTranscription(targetLanguage: Str
             }
             if (failures.get() >= MAX_FAILURES_IN_A_ROW) {
                 withContext(Dispatchers.Main) {
-                    Toast.makeText(context, R.string.subtitle_ai_translation_error_generic, Toast.LENGTH_LONG).show()
+                    // Name the cause when it is one the user has to fix: the key or its credit.
+                    val message = when (fatalCode.get()) {
+                        SubtitleTranslationException.Code.Credit ->
+                            context.getString(R.string.subtitle_ai_translation_error_credit, com.nuvio.tv.core.subtitles.SubtitleTranslationProvider.OpenRouter.label)
+                        SubtitleTranslationException.Code.Auth ->
+                            context.getString(R.string.subtitle_ai_translation_error_key, com.nuvio.tv.core.subtitles.SubtitleTranslationProvider.OpenRouter.label)
+                        else -> context.getString(R.string.subtitle_ai_translation_error_generic)
+                    }
+                    Toast.makeText(context, message, Toast.LENGTH_LONG).show()
                 }
             }
         } finally {

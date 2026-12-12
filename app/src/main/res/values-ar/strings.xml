@@ -3716,6 +3716,7 @@
     <string name="subtitle_ai_translation_test_no_key">أضف مفتاح API أولًا.</string>
     <string name="subtitle_ai_translation_active">جارٍ ترجمة الترجمة إلى %1$s عبر %2$s</string>
     <string name="subtitle_ai_translation_error_key">ترجمة الذكاء الاصطناعي: رفض %1$s مفتاح API</string>
+    <string name="subtitle_ai_translation_error_credit">ترجمة الذكاء الاصطناعي: بلغ مفتاح %1$s حد الإنفاق. ارفع الحد أو أضف رصيدًا في %1$s</string>
     <string name="subtitle_ai_translation_error_model">ترجمة الذكاء الاصطناعي: النموذج %1$s غير موجود</string>
     <string name="subtitle_ai_translation_error_rate">ترجمة الذكاء الاصطناعي: تم بلوغ حد الطلبات لدى %1$s، ستتم إعادة المحاولة</string>
     <string name="subtitle_ai_translation_error_generic">ترجمة الذكاء الاصطناعي: فشلت الترجمة، يتم عرض النص الأصلي مؤقتًا</string>

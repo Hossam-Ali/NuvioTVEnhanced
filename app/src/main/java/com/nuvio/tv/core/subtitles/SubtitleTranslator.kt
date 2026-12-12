@@ -52,9 +52,10 @@ internal class SubtitleTranslationException(
     /** How long the provider asked us to wait, when it said. */
     val retryAfterMs: Long? = null,
 ) : Exception(message) {
-    enum class Code { Auth, Model, Rate, Network, Format, Retry, Config }
+    /** [Credit]: the key works but has spent its limit or the account has no credits left. */
+    enum class Code { Auth, Credit, Model, Rate, Network, Format, Retry, Config }
 
-    val isFatal: Boolean get() = code == Code.Auth || code == Code.Model
+    val isFatal: Boolean get() = code == Code.Auth || code == Code.Credit || code == Code.Model
 }
 
 internal const val OPENROUTER_ENDPOINT = "https://openrouter.ai/api/v1/chat/completions"
@@ -165,6 +166,9 @@ internal fun classifySubtitleTranslationFailure(
 ): SubtitleTranslationException {
     val message = providerMessage(body)
     return when {
+        // OpenRouter answers a spent key with 403 "Key limit exceeded" and an empty account with 402.
+        status == 402 || (status in 400..499 && SPENT_KEY_MESSAGE.containsMatchIn(message)) ->
+            SubtitleTranslationException(SubtitleTranslationException.Code.Credit, message.ifBlank { "The key has no credit left" })
         status == 401 || status == 403 || (status == 400 && Regex("api[ _-]?key", RegexOption.IGNORE_CASE).containsMatchIn(message)) ->
             SubtitleTranslationException(SubtitleTranslationException.Code.Auth, message.ifBlank { "The API key was rejected" })
         status == 404 ->
@@ -179,6 +183,9 @@ internal fun classifySubtitleTranslationFailure(
             SubtitleTranslationException(SubtitleTranslationException.Code.Network, message.ifBlank { "Request failed with HTTP $status" })
     }
 }
+
+private val SPENT_KEY_MESSAGE =
+    Regex("key limit exceeded|insufficient (credits|quota|balance)|credit limit|exceeded your current quota", RegexOption.IGNORE_CASE)
 
 private fun openAiSupportsTemperature(model: String): Boolean =
     // Reasoning models only accept the default temperature.
