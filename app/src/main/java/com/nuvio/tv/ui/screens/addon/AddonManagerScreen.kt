@@ -772,6 +772,7 @@ fun AddonManagerScreen(
             when (row) {
                 is AddonRow.BuiltInUsenet -> BuiltInUsenetCard(
                     enabled = row.usenet.enabled,
+                    customName = row.usenet.customName,
                     isMoving = isMoving,
                     canMove = canReorderAddons,
                     actionsEnabled = actionsEnabled,
@@ -1913,6 +1914,7 @@ private fun AddonReorderButton(
 private fun BuiltInUsenetCard(
     modifier: Modifier = Modifier,
     enabled: Boolean,
+    customName: String,
     isMoving: Boolean,
     canMove: Boolean,
     actionsEnabled: Boolean,
@@ -1923,7 +1925,7 @@ private fun BuiltInUsenetCard(
     showReorder: Boolean,
     toggleFocusRequester: FocusRequester?
 ) {
-    val title = stringResource(R.string.usenet_builtin_addon_title)
+    val title = customName.ifBlank { stringResource(R.string.usenet_builtin_addon_title) }
     val cardColor by animateColorAsState(
         targetValue = if (isMoving) NuvioTheme.colors.FocusBackground else NuvioTheme.colors.BackgroundCard,
         animationSpec = com.nuvio.tv.ui.theme.NuvioMotion.focusTween(),

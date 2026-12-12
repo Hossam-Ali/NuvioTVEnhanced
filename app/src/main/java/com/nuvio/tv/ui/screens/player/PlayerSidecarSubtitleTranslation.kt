@@ -58,7 +58,7 @@ internal fun PlayerRuntimeController.translateSidecarCues(cues: List<Cue>): List
             missing += text
             cue
         } else {
-            PlayerSubtitleRtlFix.fixCueText(cue.buildUpon().setText(translation).build(), isBuiltInSubtitle = false)
+            PlayerSubtitleRtlFix.fixCueText(cue.buildUpon().setText(translation).build())
         }
     }
     if (missing.isNotEmpty()) SubtitleTranslationService.translate(translator, missing)

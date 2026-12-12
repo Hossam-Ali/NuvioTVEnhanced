@@ -153,7 +153,7 @@ internal class AudioTranscriptionSession(private val file: File?) {
 
 /** Lines as the subtitle view shows them: right-to-left text fixed, times in microseconds. */
 internal fun transcribedLinesToCues(lines: List<TranscribedLine>): List<CuesWithTiming> = lines.map { line ->
-    val cue = PlayerSubtitleRtlFix.fixCueText(Cue.Builder().setText(line.text).build(), isBuiltInSubtitle = false)
+    val cue = PlayerSubtitleRtlFix.fixCueText(Cue.Builder().setText(line.text).build())
     CuesWithTiming(listOf(cue), line.startMs * 1000L, (line.endMs - line.startMs) * 1000L)
 }
 

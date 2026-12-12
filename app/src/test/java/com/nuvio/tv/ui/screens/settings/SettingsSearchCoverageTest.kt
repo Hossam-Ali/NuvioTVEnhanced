@@ -27,6 +27,11 @@ class SettingsSearchCoverageTest {
         // A Usenet source's own buttons, only inside that source.
         "usenet_source_edit", "usenet_priority", "usenet_provider_tune", "usenet_source_enabled",
         "usenet_move_up", "usenet_move_down", "usenet_source_delete", "usenet_provider_tls", "usenet_fetch_limit",
+        // Usenet's own filters, sorting and naming, only inside the Usenet sources card and its dialogs.
+        "usenet_language_order", "usenet_sort_criteria", "usenet_sort_smallest", "usenet_sort_oldest",
+        "usenet_custom_addon_name", "usenet_addon_name_format", "usenet_filters", "usenet_sort_priority",
+        "usenet_stream_formatter", "usenet_search_mode", "usenet_reject_conflicting_ids",
+        "usenet_strict_title_matching", "usenet_indexer_timeout",
     )
 
     private val rowCall = Regex(
