@@ -478,6 +478,8 @@ internal fun ModernHomeRowsList(
                     onCatalogItemLongPress = onCatalogItemLongPress,
                     onItemFocus = onItemFocus,
                     onPreloadAdjacentItem = onPreloadAdjacentItem,
+                    enrichedCardArtStore = enrichedCardArtStore,
+                    targetFocusStore = targetFocusStore,
                     onCatalogSelectionFocused = stableOnCatalogSelectionFocused,
                     onNavigateToDetail = onNavigateToDetail,
                     onNavigateToFolderDetail = onNavigateToFolderDetail,
