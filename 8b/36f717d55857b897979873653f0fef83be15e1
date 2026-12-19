@@ -1,0 +1,28 @@
+app/src/main/java/com/nuvio/tv/ui/screens/player/PlayerRuntimeControllerInitialization.kt
+  s_c7f847fc05dfc2::t_634568527d3404 1806-1809
+app/src/main/java/com/nuvio/tv/ui/screens/player/PlayerRuntimeControllerMpvEvents.kt
+  s_c7f847fc05dfc2::t_5bc9323347be68 289
+app/src/main/java/com/nuvio/tv/ui/screens/player/PlayerRuntimeControllerErrorRecovery.kt
+  s_c7f847fc05dfc2::t_e54be4fda8a525 577
+app/src/main/java/com/nuvio/tv/ui/navigation/DirectResume.kt
+  s_c7f847fc05dfc2::t_6d81f85550243d 80-84
+app/src/main/java/com/nuvio/tv/ui/screens/player/PlayerRuntimeControllerExpiredLinkRefresh.kt
+  s_c7f847fc05dfc2::t_29b34197026ff1 32-37
+  s_c7f847fc05dfc2::t_4581f4643f038b 38-41,45-49
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "8b36f717d55857b897979873653f0fef83be15e1",
+  "prompts": {},
+  "sessions": {
+    "s_c7f847fc05dfc2": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "666ff6ef-bff7-49b1-894d-8c6f8060c75e",
+        "model": "claude-opus-4-8"
+      },
+      "human_author": "Hossam Ali <hossamm.ali1993@gmail.com>"
+    }
+  }
+}
