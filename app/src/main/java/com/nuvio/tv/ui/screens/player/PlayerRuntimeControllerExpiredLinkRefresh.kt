@@ -29,11 +29,24 @@ internal data class CachedSourceIdentity(
  *
  * Returns `true` when a refresh was started and the error must not be shown yet.
  */
-internal fun PlayerRuntimeController.tryRefreshExpiredLinkAfterError(errorMessage: String): Boolean {
+/**
+ * HTTP statuses that mean a link which previously worked has expired or been revoked (rather than
+ * a request-shaping problem), so re-resolving the source from its add-on may yield a fresh link.
+ */
+internal fun isLinkExpiredHttpStatus(code: Int): Boolean = code == 403 || code == 404 || code == 410
+
+internal fun PlayerRuntimeController.tryRefreshExpiredLinkAfterError(
+    errorMessage: String,
+    httpStatusCode: Int? = null
+): Boolean {
     val failedUrl = currentStreamUrl
     if (failedUrl.isBlank() || failedUrl.startsWith("torrent://")) return false
     val fromLinkCache = failedUrl == linkCacheSourceUrl
-    if (!fromLinkCache && !failedUrl.hasLikelyExpiringPlaybackCredentials()) return false
+    // A link-expired HTTP status (403/404/410) means a previously working link has been revoked,
+    // so re-resolving is worth a try even when the token is signed in the path rather than the
+    // query (which hasLikelyExpiringPlaybackCredentials only inspects).
+    val expiredByHttpStatus = httpStatusCode != null && isLinkExpiredHttpStatus(httpStatusCode)
+    if (!fromLinkCache && !expiredByHttpStatus && !failedUrl.hasLikelyExpiringPlaybackCredentials()) return false
     if (failedUrl == linkRefreshAttemptedUrl) return false
     linkRefreshAttemptedUrl = failedUrl
     linkCacheSourceUrl = null

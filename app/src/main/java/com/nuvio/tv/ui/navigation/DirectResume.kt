@@ -77,6 +77,11 @@ internal suspend fun directResumeRoute(context: Context, target: ResumeTarget): 
         filename = cached.filename,
         videoHash = cached.videoHash,
         videoSize = cached.videoSize,
+        // Carried so a 404/expired-link refresh can locate and re-resolve the source on a cold resume.
+        addonName = cached.addonName,
+        addonLogo = cached.addonLogo,
+        infoHash = cached.infoHash,
+        streamDescription = cached.streamDescription,
         fileIdx = cached.fileIdx,
         sources = cached.sources,
         contentLanguage = cached.contentLanguage ?: target.contentLanguage,
