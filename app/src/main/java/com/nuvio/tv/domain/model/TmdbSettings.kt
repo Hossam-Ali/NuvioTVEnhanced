@@ -1,11 +1,19 @@
 package com.nuvio.tv.domain.model
 
+/**
+ * The TMDB metadata language to default to when the user has not chosen one: the device's own
+ * language (an Arabic device gets Arabic overviews), falling back to English for anything that is
+ * not a plain two-letter ISO-639-1 code TMDB understands.
+ */
+fun defaultTmdbLanguage(): String =
+    java.util.Locale.getDefault().language.lowercase(java.util.Locale.US).takeIf { it.length == 2 } ?: "en"
+
 data class TmdbSettings(
     val enabled: Boolean = false,
     val modernHomeEnabled: Boolean = false,
     val enrichContinueWatching: Boolean = true,
-    // TMDB language preference (ISO-639-1, default English)
-    val language: String = "en",
+    // TMDB language preference (ISO-639-1, defaults to the device language)
+    val language: String = defaultTmdbLanguage(),
     // Group: Artwork (logo, backdrop)
     val useArtwork: Boolean = true,
     // Group: Basic Info (description, genres, rating)

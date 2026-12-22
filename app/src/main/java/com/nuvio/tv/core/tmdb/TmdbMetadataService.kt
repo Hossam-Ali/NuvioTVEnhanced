@@ -353,15 +353,23 @@ class TmdbMetadataService(
                     ?.takeIf { originalTitle != null && !normalizedLanguage.startsWith(it) }
                     ?.takeIf { descriptionLanguage == null || it == descriptionLanguage }
                     ?.let { original -> overviewIn(original)?.takeIf { it != description?.trim() } }
+                // Content already in the app's language reads in that language: the favourite-
+                // subtitle rule only downgrades FOREIGN titles to English, never ones you are
+                // already browsing in (an Arabic show in an Arabic app keeps its Arabic overview).
+                val contentInAppLanguage = language != null &&
+                    normalizedLanguage.substringBefore('-').lowercase() ==
+                        language.substringBefore('-').lowercase()
                 val shownDescription = when {
                     descriptionLanguage == null || normalizedLanguage.startsWith(descriptionLanguage) -> description
+                    contentInAppLanguage -> description
                     descriptionLanguage == language -> originalLanguageDescription ?: description
                     else -> overviewIn(descriptionLanguage) ?: description
                 }
                 // Titles follow the same rule: a title made in the favourite language keeps its
-                // original name, any other is named in English.
+                // original name, any other is named in English — but never a title already in the
+                // app's own language.
                 val showsOriginalTitle = descriptionLanguage?.let { it == language }
-                val shownLocalizedTitle = if (descriptionLanguage == "en" && !normalizedLanguage.startsWith("en")) {
+                val shownLocalizedTitle = if (descriptionLanguage == "en" && !contentInAppLanguage && !normalizedLanguage.startsWith("en")) {
                     detailsIn("en")?.let { it.title ?: it.name }?.trim()?.takeIf { it.isNotBlank() } ?: localizedTitle
                 } else {
                     localizedTitle
