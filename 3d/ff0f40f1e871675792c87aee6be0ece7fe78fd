@@ -1,0 +1,24 @@
+app/src/main/java/com/nuvio/tv/domain/model/TmdbSettings.kt
+  s_c7f847fc05dfc2::t_12991d4612bdd8 3-10,15-16
+app/src/main/java/com/nuvio/tv/data/local/TmdbSettingsDataStore.kt
+  s_c7f847fc05dfc2::t_bac19729652ac8 8
+  s_c7f847fc05dfc2::t_8ce88434fab452 58
+app/src/main/java/com/nuvio/tv/core/tmdb/TmdbMetadataService.kt
+  s_c7f847fc05dfc2::t_6a26f9c58e0545 356-361,364,369-370,372
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "3dff0f40f1e871675792c87aee6be0ece7fe78fd",
+  "prompts": {},
+  "sessions": {
+    "s_c7f847fc05dfc2": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "666ff6ef-bff7-49b1-894d-8c6f8060c75e",
+        "model": "claude-opus-4-8"
+      },
+      "human_author": "Hossam Ali <hossamm.ali1993@gmail.com>"
+    }
+  }
+}
