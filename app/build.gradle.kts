@@ -370,6 +370,11 @@ android {
         buildConfig = true
     }
 
+    // App ships only Arabic and English; drop every other locale (incl. ones from libraries).
+    androidResources {
+        localeFilters += listOf("en", "ar")
+    }
+
     sourceSets {
         getByName("main") {
             jniLibs.srcDirs("src/main/jniLibs")
