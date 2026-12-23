@@ -1,0 +1,21 @@
+app/src/main/java/com/nuvio/tv/ui/screens/settings/ThemeSettingsScreen.kt
+  s_c7f847fc05dfc2::t_f64282fb1fd152 118
+app/build.gradle.kts
+  s_c7f847fc05dfc2::t_1f03d4feb41ddd 373-377
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "e42a276ac3257a1267b48c13e1785bbd8b1c5a16",
+  "prompts": {},
+  "sessions": {
+    "s_c7f847fc05dfc2": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "666ff6ef-bff7-49b1-894d-8c6f8060c75e",
+        "model": "claude-opus-4-8"
+      },
+      "human_author": "Hossam Ali <hossamm.ali1993@gmail.com>"
+    }
+  }
+}
