@@ -233,7 +233,6 @@
     <string name="detail_added_to_library">تمت الإضافة للمكتبة</string>
     <string name="cd_in_library">في المكتبة</string>
     <string name="detail_removed_from_library">تمت الإزالة من المكتبة</string>
-    <string name="library_added_to_status">تمت الإضافة إلى %1$s</string>
     <string name="detail_episode_marked_watched">تم تعليم الحلقة كمشاهَدة</string>
     <string name="detail_episode_marked_unwatched">تم تعليم الحلقة كغير مشاهَدة</string>
     <string name="detail_episode_marked_rewatched">تم تعليم الحلقة كمُعاد مشاهدتها</string>
@@ -3576,7 +3575,6 @@
     <string name="autosync_status_no_reference">لا توجد ترجمة مضمّنة</string>
     <string name="autosync_status_not_needed">غير مطلوب</string>
     <string name="autosync_status_synced">تمت المزامنة</string>
-    <string name="autosync_status_partial">تمت المزامنة جزئيًا</string>
     <string name="autosync_status_title">حالة المزامنة التلقائية</string>
     <string name="stream_resume_from_time">استئناف من %1$s</string>
     <string name="stream_resume_from_percent">استئناف من %1$d%%</string>
