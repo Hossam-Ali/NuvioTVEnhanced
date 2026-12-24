@@ -77,6 +77,7 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.input.key.onPreviewKeyEvent
+import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalContext
 import com.nuvio.tv.ui.util.recompositionHighlighter
 import com.nuvio.tv.ui.util.dpadRepeatThrottle
@@ -1212,7 +1213,7 @@ private fun RecentSearchesSection(
 }
 
 @Composable
-private fun SearchInputField(
+internal fun SearchInputField(
     modifier: Modifier = Modifier,
     query: String,
     canMoveToResults: Boolean,
@@ -1377,7 +1378,11 @@ private fun SearchInputField(
         var fieldValue by remember {
             mutableStateOf(TextFieldValue(text = query, selection = TextRange(query.length)))
         }
+        var awaitingQueryLayout by remember { mutableStateOf(false) }
         if (fieldValue.text != query) {
+            // Removing a focused history row can return focus here before Compose measures
+            // the new text. The IME would look up the end cursor in the old, empty layout.
+            awaitingQueryLayout = fieldValue.text.isBlank() && query.isNotBlank()
             // External change (voice, recent search, clear): keep the cursor at the end.
             fieldValue = TextFieldValue(text = query, selection = TextRange(query.length))
         }
@@ -1392,8 +1397,13 @@ private fun SearchInputField(
                 .weight(1f)
                 .focusRequester(searchFocusRequester)
                 .focusProperties {
-                    canFocus = isScreenActive
+                    canFocus = isScreenActive && !awaitingQueryLayout
                 }
+                .then(
+                    if (awaitingQueryLayout) {
+                        Modifier.onGloballyPositioned { awaitingQueryLayout = false }
+                    } else Modifier
+                )
                 .onFocusChanged { focusState ->
                     onSearchFieldFocusChanged(focusState.isFocused)
                 }
