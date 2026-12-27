@@ -1,63 +1,38 @@
 name: Check upstream Nuvio TV
 
-# Once a week (and on demand), looks for new commits in NuvioMedia/NuvioTV. When there are some,
-# it merges them into a branch and opens a pull request here; if they conflict with this fork's
-# changes, the run fails with the conflicting files in its summary (GitHub emails a failed run),
-# so the merge can be done by hand. Issues are off in this repository.
+# Once a week (and on demand), lists the NuvioMedia/NuvioTV commits this fork has not taken yet.
+# This fork takes upstream changes by cherry-picking, since a full merge conflicts with its own
+# changes. So the run never merges or fails because of conflicts: its summary lists, for the
+# upstream commits of the last few days, which apply cleanly, which conflict (and where), and which
+# are already here. See .github/scripts/upstream-report.sh.
 on:
   schedule:
     - cron: "0 6 * * 1"
   workflow_dispatch:
+    inputs:
+      days:
+        description: "List upstream commits from the last N days"
+        default: "8"
 
 permissions:
-  contents: write
-  pull-requests: write
+  contents: read
 
 jobs:
-  sync:
+  report:
+    name: List upstream commits not taken yet
     runs-on: ubuntu-latest
-    env:
-      GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v5
         with:
           ref: dev
           fetch-depth: 0
 
-      - name: Merge upstream changes into a branch
+      - name: Try each new upstream commit against dev
+        env:
+          DAYS: ${{ inputs.days || '8' }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git remote add upstream https://github.com/NuvioMedia/NuvioTV.git
-          git fetch upstream dev
-          count=$(git rev-list --count HEAD..upstream/dev)
-          if [ "$count" -eq 0 ]; then
-            echo "Already up to date with upstream."
-            exit 0
-          fi
-          branch="upstream-sync/$(date -u +%Y-%m-%d)"
-          if git ls-remote --exit-code --heads origin "$branch" >/dev/null; then
-            echo "$branch already exists; nothing to do."
-            exit 0
-          fi
-          git switch -c "$branch"
-          if git merge --no-ff --no-edit upstream/dev; then
-            git push origin "$branch"
-            gh pr create --base dev --head "$branch" \
-              --title "Merge $count upstream commits ($(date -u +%Y-%m-%d))" \
-              --body "New commits from [NuvioMedia/NuvioTV](https://github.com/NuvioMedia/NuvioTV/compare/$(git merge-base dev upstream/dev)...$(git rev-parse upstream/dev)). CI runs the tests on this PR; check AI subtitles, search and settings on a device before merging."
-          else
-            conflicts=$(git diff --name-only --diff-filter=U)
-            git merge --abort
-            {
-              echo "### $count upstream commits need a manual merge"
-              echo
-              echo "They conflict with this fork in:"
-              echo
-              echo "$conflicts" | sed 's/^/- /'
-              echo
-              echo "Merge upstream/dev into dev by hand and resolve these files."
-            } >> "$GITHUB_STEP_SUMMARY"
-            echo "::error::$count upstream commits conflict with this fork; see the run summary."
-            exit 1
-          fi
+          git fetch --quiet upstream dev
+          bash .github/scripts/upstream-report.sh
