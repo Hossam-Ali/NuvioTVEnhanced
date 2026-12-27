@@ -12,6 +12,7 @@ import com.nuvio.tv.core.usenet.UsenetIndexer
 import com.nuvio.tv.core.usenet.UsenetProvider
 import com.nuvio.tv.core.usenet.UsenetSourceConfiguration
 import com.nuvio.tv.core.usenet.UsenetSourceSettings
+import com.nuvio.tv.domain.model.PluginRepository
 import com.nuvio.tv.domain.model.ScraperInfo
 import com.nuvio.tv.domain.repository.AddonRepository
 import com.nuvio.tv.domain.repository.MetaRepository
@@ -51,6 +52,10 @@ class PlaybackAvailabilityViewModelTest {
             every { addonRepository.getInstalledAddons() } returns addons
             every { pluginDataStore.scrapers } returns scrapers
             every { pluginDataStore.pluginsEnabled } returns pluginsEnabled
+            // Only scrapers whose repository is still installed count as a source.
+            every { pluginDataStore.repositories } returns MutableStateFlow(
+                listOf(PluginRepository(id = "repo", name = "Repo", url = "https://repo.test/manifest.json"))
+            )
             every { metaRepository.getCachedMeta(any(), any()) } returns null
             val usenetSettings = mockk<UsenetSourceSettings>()
             every { usenetSettings.snapshots } returns flowOf(0 to Result.success(UsenetSourceConfiguration()))
@@ -124,6 +129,7 @@ class PlaybackAvailabilityViewModelTest {
             every { addonRepository.getInstalledAddons() } returns MutableStateFlow(emptyList())
             every { pluginDataStore.scrapers } returns MutableStateFlow(emptyList())
             every { pluginDataStore.pluginsEnabled } returns MutableStateFlow(true)
+            every { pluginDataStore.repositories } returns MutableStateFlow(emptyList())
             every { metaRepository.getCachedMeta(any(), any()) } returns null
             val ready = UsenetSourceConfiguration(enabled = true,
                 providers = listOf(UsenetProvider(name = "News", host = "news.test")),
